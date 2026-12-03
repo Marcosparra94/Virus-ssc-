@@ -6,7 +6,7 @@
 <title>Virus!</title>
 <meta name="description" content="Virus! el juego de cartas, en línea y sin cuentas">
 <meta name="theme-color" content="#0F473A">
-<script>window.VIRUS_BUILD='25-nov 14:05';</script>
+<script>window.VIRUS_BUILD='03-dic 11:30';</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -420,6 +420,21 @@ details.log div { padding: 2px 0; }
 .rphr.nos { margin-top: 8px; border-top: 1px dashed var(--line); padding-top: 6px; }
 .rlbl { display: block; width: 100%; font-size: 11px; color: var(--mute); margin-bottom: 2px; }
 
+.onl h3 { margin: 0 0 4px; display: flex; align-items: center; gap: 8px; }
+.onl .dot { width: 10px; height: 10px; border-radius: 50%; background: #3DDC84; box-shadow: 0 0 0 3px rgba(61,220,132,.25); display: inline-block; }
+.onl .plist li { align-items: center; gap: 8px; }
+.onl .who2 { display: flex; flex-direction: column; min-width: 0; }
+.onl .who2 small { color: var(--mut, #9bb2a6); font-size: 12px; }
+.onl .pl { min-width: 0; }
+.specbar { position: sticky; bottom: 0; z-index: 6; background: var(--card, #123f31); border-top: 1px solid var(--line); padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px)); text-align: center; }
+.specbar b { display: block; margin-bottom: 2px; }
+.specbar .note { margin: 2px 0 0; }
+.seat[data-act=vp] { cursor: pointer; }
+#invtoast { position: fixed; left: 12px; right: 12px; top: calc(10px + env(safe-area-inset-top, 0px)); z-index: 60; max-width: 520px; margin: 0 auto; background: #0e3b2c; color: #fff; border: 2px solid #3DDC84; border-radius: 16px; padding: 12px 14px; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+#invtoast p { margin: 0 0 8px; font-weight: 600; }
+#invtoast .bar { display: flex; gap: 8px; }
+#invtoast .bar .btn { flex: 1; }
+#invtoast .btn.alt { background: #fff; color: #0e3b2c; border-color: #fff; }
 </style>
 </head>
 <body>
@@ -527,7 +542,7 @@ details.log div { padding: 2px 0; }
     const end = () => stopStream(key);
     call.on('close', end); call.on('error', end);
   }
-  function wirePeer(peer) { peer.on('call', call => { try { call.answer(); hookCall(call); } catch (e) { } }); }
+  function wirePeer(peer) { peer.on('call', call => { if (window.__virusSpec) return; try { call.answer(); hookCall(call); } catch (e) { } }); } // un espectador no oye la voz de los jugadores
   function ensureCalls() {
     const P = N.peer;
     if (!V.on || !V.stream || !P || P.destroyed || !P.open) return;
@@ -546,7 +561,7 @@ details.log div { padding: 2px 0; }
     });
   }
   function vTick() { tickMeters(); if (V.on) ensureCalls(); }
-  function hostPeerList() { return N.role === 'host' ? ['virus-' + N.code].concat(Object.keys(N.conns)) : []; }
+  function hostPeerList() { return N.role === 'host' ? ['virus-' + N.code].concat(Object.keys(N.conns).filter(k => !N.conns[k].__spec)) : []; }
   function sendPeers() {
     if (N.role !== 'host') return;
     const ids = hostPeerList(); V.peers = ids;
@@ -660,7 +675,7 @@ details.log div { padding: 2px 0; }
       conn.on('open', () => { N.conns[conn.peer] = conn; try { tx(conn, { t: 'state', doc: N.doc }); } catch (e) { } sendPeers(); });
       conn.on('data', rx(m => {
         if (!m || typeof m !== 'object') return;
-        if (m.t === 'hello') { try { tx(conn, { t: 'state', doc: N.doc }); } catch (e) { } }
+        if (m.t === 'hello') { if (m.spec) { conn.__spec = true; sendPeers(); } try { tx(conn, { t: 'state', doc: N.doc }); } catch (e) { } }
         else if (m.t === 'set' || m.t === 'update') {
           const ok = hostWrite(m.t, m.t === 'set' ? m.doc : m.patch);
           if (!ok) { try { tx(conn, { t: 'state', doc: N.doc }); } catch (e) { } }
@@ -769,7 +784,7 @@ details.log div { padding: 2px 0; }
   function attach(peer, code, finish) {
     const conn = peer.connect('virus-' + code, { reliable: true, serialization: 'json' });
     N.conn = conn;
-    conn.on('open', () => { N.lastMsg = Date.now(); try { conn.send({ t: 'hello' }); } catch (e) { } });
+    conn.on('open', () => { N.lastMsg = Date.now(); try { conn.send({ t: 'hello', spec: !!window.__virusSpec }); } catch (e) { } });
     conn.on('data', rx(m => {
       if (m && m.t === 'state') { N.doc = m.doc; N.lostAt = 0; setStatus('ok'); if (finish) finish(true); notify(); }
       else if (m && m.t === 'peers' && Array.isArray(m.ids)) { V.peers = m.ids.filter(x => typeof x === 'string'); ensureCalls(); }
@@ -841,6 +856,118 @@ details.log div { padding: 2px 0; }
   // Solo para pruebas: ?tms=2500 acorta los tiempos de turno
   const tms = +Q.get('tms');
   if (tms > 0) { window.VIRUS_TURN_MS = tms; window.VIRUS_ABSENT_MS = Math.round(tms * 0.4); window.VIRUS_PEND_MS = tms; window.VIRUS_STAGGER_MS = 600; }
+
+  // ---------- quién está en línea ----------
+  // Sin servidor propio: la primera app abierta toma un «punto de encuentro» fijo en el servicio de conexión y las demás se registran ahí.
+  // Si quien lo tiene se va, otra app lo toma sola. Solo se ve a quien tiene la app abierta.
+  const PR = { on: false, prof: null, onList: null, onInvite: null, peer: null, conn: null, hub: false, entries: {}, hubConns: {}, list: [], lastList: 0, gen: 0, retry: null, timer: null, key: '' };
+  const PRID = 'virus-ssc-presence-1', PRSTALE = 24000;
+  const prProfile = () => { try { const p = PR.prof && PR.prof(); return p && p.name ? Object.assign({}, p, { id: myId }) : null; } catch (e) { return null; } };
+  function prSet(list) {
+    const k = JSON.stringify(list.map(x => [x.id, x.name, x.av, x.st, x.room, x.n]));
+    PR.list = list; PR.lastList = Date.now();
+    if (k !== PR.key) { PR.key = k; try { PR.onList && PR.onList(list); } catch (e) { } }
+  }
+  function prDestroy() {
+    PR.gen++; PR.hub = false; PR.entries = {}; PR.hubConns = {};
+    try { if (PR.conn) PR.conn.close(); } catch (e) { }
+    try { if (PR.peer) PR.peer.destroy(); } catch (e) { }
+    PR.peer = null; PR.conn = null;
+  }
+  function prSoon(ms) { if (!PR.on || PR.retry) return; PR.retry = setTimeout(() => { PR.retry = null; if (PR.on) prConnect(); }, ms || (500 + Math.random() * 1500)); }
+  function hubPush() {
+    const now = Date.now();
+    Object.keys(PR.entries).forEach(k => { if (now - PR.entries[k].ts > PRSTALE) { delete PR.entries[k]; delete PR.hubConns[k]; } });
+    const me0 = prProfile(); if (me0) PR.entries[myId] = Object.assign({}, me0, { ts: now });
+    const list = Object.keys(PR.entries).map(k => { const e = Object.assign({}, PR.entries[k]); delete e.ts; return e; });
+    Object.keys(PR.hubConns).forEach(k => { const c = PR.hubConns[k]; if (c && c.open) { try { c.send({ t: 'list', list }); } catch (e) { } } });
+    prSet(list);
+  }
+  function prConnect() {
+    if (!PR.on) return;
+    prDestroy();
+    const gen = PR.gen;
+    let peer;
+    try { peer = new Peer(undefined, peerOpts()); } catch (e) { prSoon(5000); return; }
+    PR.peer = peer;
+    peer.on('error', err => {
+      if (gen !== PR.gen) return;
+      if (err && err.type === 'peer-unavailable') prClaim(); else if (!PR.conn || !PR.conn.open) prSoon(4000);
+    });
+    peer.on('open', () => {
+      if (gen !== PR.gen) return;
+      const c = peer.connect(PRID, { reliable: true, serialization: 'json' });
+      PR.conn = c;
+      c.on('open', () => { if (gen !== PR.gen) return; PR.lastList = Date.now(); prSend(); });
+      c.on('data', m => {
+        if (gen !== PR.gen || !m) return;
+        if (m.t === 'list' && Array.isArray(m.list)) prSet(m.list);
+        else if (m.t === 'invite') { try { PR.onInvite && PR.onInvite(m); } catch (e) { } }
+      });
+      const gone = () => { if (gen === PR.gen && !PR.hub) prSoon(); };
+      c.on('close', gone); c.on('error', gone);
+    });
+  }
+  function prClaim() {
+    const gen = PR.gen;
+    try { if (PR.peer) PR.peer.destroy(); } catch (e) { }
+    let peer;
+    try { peer = new Peer(PRID, peerOpts()); } catch (e) { prSoon(5000); return; }
+    PR.peer = peer;
+    peer.on('error', err => { if (gen !== PR.gen) return; if (!PR.hub) prSoon(400 + Math.random() * 1400); });
+    peer.on('open', () => {
+      if (gen !== PR.gen) return;
+      PR.hub = true; PR.conn = null;
+      hubPush();
+      peer.on('connection', conn => {
+        conn.on('data', m => {
+          if (!m || typeof m !== 'object') return;
+          if (m.t === 'here' && m.p && typeof m.p.id === 'string') {
+            const p = m.p; conn.__uid = p.id;
+            PR.entries[p.id] = Object.assign({ id: p.id, name: String(p.name || '').slice(0, 16), av: p.av, st: p.st, room: p.room, n: p.n }, { ts: Date.now() });
+            PR.hubConns[p.id] = conn; hubPush();
+          } else if (m.t === 'bye' && m.id) { delete PR.entries[m.id]; delete PR.hubConns[m.id]; hubPush(); }
+          else if (m.t === 'invite' && m.to) {
+            if (m.to === myId) { try { PR.onInvite && PR.onInvite(m); } catch (e) { } }
+            else { const c = PR.hubConns[m.to]; if (c && c.open) { try { c.send({ t: 'invite', from: m.from, code: m.code, kind: m.kind }); } catch (e) { } } }
+          }
+        });
+        const gone = () => { const u = conn.__uid; if (u && PR.hubConns[u] === conn) { delete PR.entries[u]; delete PR.hubConns[u]; hubPush(); } };
+        conn.on('close', gone); conn.on('error', gone);
+      });
+    });
+  }
+  function prSend() {
+    const p = prProfile();
+    if (PR.hub) { hubPush(); return; }
+    if (p && PR.conn && PR.conn.open) { try { PR.conn.send({ t: 'here', p: { id: p.id, name: p.name, av: p.av, st: p.st, room: p.room, n: p.n } }); } catch (e) { } }
+  }
+  function prTick() {
+    if (!PR.on) return;
+    if (document.hidden) return;
+    if (PR.hub) { hubPush(); return; }
+    if (PR.conn && PR.conn.open) { prSend(); if (Date.now() - PR.lastList > 30000) prConnect(); }
+    else if (!PR.retry) prConnect();
+  }
+  window.VIRUS_PRES = {
+    start(prof, onList, onInvite) {
+      PR.prof = prof; PR.onList = onList; PR.onInvite = onInvite;
+      if (PR.on) return; PR.on = true; prConnect(); PR.timer = setInterval(prTick, 9000);
+    },
+    stop() { PR.on = false; if (PR.timer) clearInterval(PR.timer); PR.timer = null; try { if (PR.conn && PR.conn.open) PR.conn.send({ t: 'bye', id: myId }); } catch (e) { } prDestroy(); PR.list = []; PR.key = ''; },
+    touch() { if (PR.on) prSend(); },
+    list: () => PR.list.filter(x => x.id !== myId),
+    isHub: () => PR.hub,
+    invite(to, code, kind) {
+      const p = prProfile(); if (!p) return false;
+      const m = { t: 'invite', to, from: { id: myId, name: p.name, av: p.av }, code, kind: kind || 'play' };
+      if (PR.hub) { const c = PR.hubConns[to]; if (c && c.open) { try { c.send({ t: 'invite', from: m.from, code, kind: m.kind }); return true; } catch (e) { } } return false; }
+      if (PR.conn && PR.conn.open) { try { PR.conn.send(m); return true; } catch (e) { } }
+      return false;
+    }
+  };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && PR.on) setTimeout(prTick, 400); });
+  window.addEventListener('pagehide', () => { try { if (PR.on && PR.conn && PR.conn.open) PR.conn.send({ t: 'bye', id: myId }); } catch (e) { } });
   window.VIRUS_P2P = true;
   window.VIRUS_NET = { role: () => N.role, hp: () => (N.doc && N.doc.hp) || null, close: () => closeAll(), uid: myId, doc: () => N.doc, status: () => N.status, dbg: () => ({ lostAt: N.lostAt, claiming: N.claiming, nextClaim: N.nextClaim, status: N.status, role: N.role, hasDoc: !!N.doc, rank: successors(N.doc).indexOf(myId), succ: successors(N.doc), hp: N.doc && N.doc.hp, host: N.doc && N.doc.host, connOpen: !!(N.conn && N.conn.open), retry: !!N.retry }) };
   window.VIRUS_SHARE_URL = location.protocol === 'file:' ? '' : location.href.split('#')[0].split('?')[0];
@@ -2885,11 +3012,12 @@ if (typeof module !== 'undefined') module.exports = Bot;
 
   // ---------- estado local ----------
   let db = null, me = null, ref = null, unsub = null, g = null, busy = false, ready = false, perm = null, wasIn = false;
-  const ui = { menu: false, confirm: '', permState: '', info: '', sel: null, disc: false, dsel: [], first: null, mode: null, err: '', name: store.get('virus.name') || '', code: '', av: store.get('virus.av') || '', photo: store.get('virus.photo') || '', invite: '', copied: false };
+  const ui = { menu: false, confirm: '', permState: '', info: '', sel: null, disc: false, dsel: [], first: null, mode: null, err: '', name: store.get('virus.name') || '', code: '', av: store.get('virus.av') || '', photo: store.get('virus.photo') || '', invite: '', copied: false, spec: '', vp: '', online: [], invd: {} };
 
   const nameOf = u => (g && g.players && g.players[u] && g.players[u].name) || 'Jugador';
   const shortName = u => nameOf(u).replace(/^Bot /, '');
   const isBot = u => !!(g && g.players && g.players[u] && g.players[u].bot);
+  const isSpec = () => !!(ui.spec && g && ui.spec === g.code && !(g.players && g.players[me])); // espectador: ve la partida sin jugar
   const myTurn = () => !!g && g.status === 'playing' && g.order[g.turn] === me;
   const redirChooser = () => g && g.redirect ? (g.redirect.by || g.redirect.u) : null;
   const inRedir = () => !!(g && g.status === 'playing' && g.redirect && redirChooser() === me);
@@ -2955,6 +3083,7 @@ if (typeof module !== 'undefined') module.exports = Bot;
     const invited = /^[A-Z]{4}$/.test(hash) ? hash : '';
     const last = store.get('virus.room');
     if (invited) { ui.code = invited; ui.invite = invited; }
+    presStart();
     if (db && ui.name && (invited || last)) { await join(invited || last, !invited); }
     render();
   }
@@ -2964,10 +3093,11 @@ if (typeof module !== 'undefined') module.exports = Bot;
     const myRef = ref = db.doc('games/' + code);
     unsub = ref.onSnapshot(snap => {
       if (ref !== myRef) return; // aviso tardío de una sala que ya dejé
-      if (!snap.exists) { g = null; ref = null; wasIn = false; store.set('virus.room', ''); render(); return; }
+      if (!snap.exists) { if (ui.spec) { endSpec('La sala se cerró.'); return; } g = null; ref = null; wasIn = false; store.set('virus.room', ''); render(); return; }
       g = snap.data();
       // Partidas empezadas con versiones anteriores: completar los campos nuevos
       if (g.status !== 'lobby') { g.idle = g.idle || {}; g.quarantine = g.quarantine || []; g.skip = g.skip || {}; if (g.curse === undefined) g.curse = null; }
+      if (ui.spec && g.status === 'lobby' && !(g.players && g.players[me])) { endSpec('Esa partida terminó y los jugadores volvieron a la sala de espera. Si quieres jugar, entra con el código ' + g.code + '.'); return; }
       if (g.players && g.players[me]) wasIn = true;
       else if (g.players && wasIn) { // el anfitrión reinició la sala o me quitó
         if (unsub) { try { unsub(); } catch (e) { } unsub = null; }
@@ -2999,6 +3129,7 @@ if (typeof module !== 'undefined') module.exports = Bot;
   const unusedAvatar = players => { const used = Object.keys(players || {}).map(u => players[u].av); const free = AVPOOL.filter(a => used.indexOf(a) < 0); return free.length ? free[Math.floor(Math.random() * free.length)] : AVPOOL[0]; };
 
   async function createRoom() {
+    window.__virusSpec = false;
     readInputs();
     if (!ui.name.trim()) return setErr('Escribe tu nombre primero.');
     if (!db) return setErr('Esta página necesita abrirse en claude.ai con acceso de colaborador para compartir la partida.');
@@ -3019,7 +3150,30 @@ if (typeof module !== 'undefined') module.exports = Bot;
     } catch (e) { setErr(errMsg(e) || (P2P ? 'No se pudo crear la sala. Revisa tu conexión e intenta de nuevo.' : 'No se pudo crear la sala.') + (e && e.message ? ' (' + e.message + ')' : '')); }
   }
 
+  function endSpec(msg) {
+    if (unsub) { try { unsub(); } catch (e) { } unsub = null; }
+    g = null; ref = null; wasIn = false; ui.spec = ''; ui.vp = ''; ui.menu = false; ui.err = msg || ''; window.__virusSpec = false;
+    closeNet(); render();
+  }
+  async function spectate(code) {
+    code = (code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (code.length < 4) return setErr('El código tiene 4 letras.');
+    if (!db) return setErr('No se pudo preparar la conexión. Recarga la página.');
+    if (g) return;
+    window.__virusSpec = true;
+    try {
+      const s = await db.doc('games/' + code).get();
+      if (!s.exists) { window.__virusSpec = false; closeNet(); return setErr('No existe una sala con ese código.'); }
+      const d = s.data();
+      if (d.players && d.players[me]) { window.__virusSpec = false; return join(code, false); }
+      if (d.status === 'lobby') { window.__virusSpec = false; closeNet(); ui.code = code; return setErr('Esa sala todavía no empieza: entra a jugar con el botón «Entrar».'); }
+      ui.spec = code; ui.err = ''; ui.vp = ''; ui.menu = false; ui.invite = '';
+      subscribe(code);
+    } catch (e) { window.__virusSpec = false; closeNet(); setErr(errMsg(e) || 'No se pudo ver la partida.'); }
+  }
+
   async function join(code, silent) {
+    window.__virusSpec = false;
     code = (code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
     if (code.length < 4) return silent ? 0 : setErr('El código tiene 4 letras.');
     if (!ui.name.trim()) return silent ? 0 : setErr('Escribe tu nombre primero.');
@@ -3045,6 +3199,7 @@ if (typeof module !== 'undefined') module.exports = Bot;
   }
 
   async function leave() {
+    if (isSpec()) return endSpec('');
     const r = ref, cur = g;
     if (unsub) { try { unsub(); } catch (e) { } unsub = null; }
     store.set('virus.room', '');
@@ -3285,7 +3440,7 @@ if (typeof module !== 'undefined') module.exports = Bot;
   }
   function playerTarget(pid) {
     const c = ui.sel;
-    return !!c && !ui.disc && (canAct() || inRedir()) && E.playerOK(g, inRedir() ? g.redirect.u : me, c, pid, inRedir());
+    return !!c && !isSpec() && !ui.disc && (canAct() || inRedir()) && E.playerOK(g, inRedir() ? g.redirect.u : me, c, pid, inRedir());
   }
 
   function tapOrgan(pid, idx) {
@@ -3421,7 +3576,7 @@ if (typeof module !== 'undefined') module.exports = Bot;
   }
 
   function scheduleBot() {
-    if (botTimer || busy) return;
+    if (botTimer || busy || isSpec()) return;
     const t = botTask();
     if (!t) return;
     const key = taskKey(t);
@@ -3443,6 +3598,7 @@ if (typeof module !== 'undefined') module.exports = Bot;
   }
   const enforcers = exclude => g.order.filter(u => !isBot(u) && u !== exclude).sort((x, y) => (y === g.host) - (x === g.host));
   function scheduleEnforcer() {
+    if (isSpec()) { if (enfTimer) clearTimeout(enfTimer); enfTimer = null; enfKey = ''; return; }
     if (!g || g.status !== 'playing') { if (enfTimer) clearTimeout(enfTimer); enfTimer = null; enfKey = ''; return; }
     let who, ms, list;
     if (g.pending) { // respuesta al traje
@@ -3535,12 +3691,12 @@ if (typeof module !== 'undefined') module.exports = Bot;
     const pl = g.players[pid] || {};
     const col = AVBG[Math.max(0, g.order.indexOf(pid)) % AVBG.length];
     const pips = '<span class="pips" aria-label="' + h + ' de ' + goal + ' órganos sanos">' + Array.from({ length: goal }, (_, i) => '<b class="' + (i < h ? 'on' : '') + '"></b>').join('') + '</span>';
-    const cnt = mine ? '' : '<span class="cnt" aria-label="' + (g.hands[pid] || []).length + ' cartas en mano"><i></i>' + (g.hands[pid] || []).length + '</span>';
+    const cnt = (mine && !isSpec()) ? '' : '<span class="cnt" aria-label="' + (g.hands[pid] || []).length + ' cartas en mano"><i></i>' + (g.hands[pid] || []).length + '</span>';
     const idle = !!(g.idle && g.idle[pid] >= 2);
     // Truco o trato: la carta maldita (la calabaza) se muestra junto al nombre de quien no puede ganar
     const curse = E.cursed(g, pid) ? '<span class="curse" role="img" aria-label="Truco o trato: no puede ganar" title="Truco o trato: no puede ganar">' + (g.curse.card ? Art.svg(g.curse.card, { marks: false }) : '🎃') + '</span>' : '';
-    const organs = body.length ? body.map((sl, i) => organTile(sl, pid, i, mine ? 'lg' : 'sm')).join('') : '<span class="empty">Sin órganos</span>';
-    return '<div data-seat="' + esc(pid) + '" class="seat ' + (pos === 'left' || pos === 'right' ? 'side ' : '') + (idle ? 'idle ' : '') + (turn ? 'turn ' : '') + (errT ? 'target' : '') + '"' + (errT ? ' data-act="player" data-p="' + esc(pid) + '"' : '') + '>' +
+    const organs = body.length ? body.map((sl, i) => organTile(sl, pid, i, (mine || pos === 'me') ? 'lg' : 'sm')).join('') : '<span class="empty">Sin órganos</span>';
+    return '<div data-seat="' + esc(pid) + '" class="seat ' + (pos === 'left' || pos === 'right' ? 'side ' : '') + (idle ? 'idle ' : '') + (turn ? 'turn ' : '') + (errT ? 'target' : '') + '"' + (errT ? ' data-act="player" data-p="' + esc(pid) + '"' : (isSpec() && pos !== 'me' ? ' data-act="vp" data-p="' + esc(pid) + '"' : '')) + '>' +
       '<div class="plate"><span class="av" style="--av:' + col + '">' + (pl.av || isPhoto(pl.ph) ? avOf(pl) : esc(shortName(pid).charAt(0))) + '</span><span class="who"><span class="nm">' + (mine ? 'Tú' : esc(shortName(pid))) + teamBadge(pid) + (pl.bot ? ' <small>🤖</small>' : '') + (idle ? ' <small title="Lleva varios turnos sin jugar">💤</small>' : '') + '</span><span class="sub">' + cnt + pips + '</span></span>' + curse + '</div>' +
       '<div class="obody">' + organs + '</div></div>';
   }
@@ -3559,6 +3715,79 @@ if (typeof module !== 'undefined') module.exports = Bot;
       '<p><b>Desinmunizar:</b> quita todas las vacunas de un órgano de un rival: una si está vacunado, las dos si está inmunizado (también las experimentales), y el órgano queda libre. Solo se juega contra rivales, y el Traje de protección no la frena.</p>' +
       '<p>Contagio: pasas todos tus virus que puedas a órganos de otros jugadores que estén libres, infectados o vacunados (los inmunizados y biónicos no); tú eliges adónde va cada uno. Si cae en un órgano infectado, lo destruye, como un segundo virus; si cae en uno vacunado, le quita la vacuna, como un virus normal (una vacuna experimental solo la quita un virus evolucionado).</p>' +
       '<p>Trasplante: cambias un órgano tuyo por uno de otro jugador, en cualquier estado. Trasplante alienígena: cambias entre sí órganos de otros dos jugadores (no tuyos).</p></details>';
+  }
+
+  // ---------- en línea e invitaciones ----------
+  const ST_TXT = { menu: 'En el menú', lobby: 'En una sala de espera', playing: 'Jugando', ended: 'Acaba de terminar una partida', spec: 'Viendo una partida' };
+  function onlineInner() {
+    const list = (ui.online || []).filter(x => x.id !== me);
+    const inLobbyMe = !!(g && g.status === 'lobby' && g.players && g.players[me]);
+    const rows = list.map(x => {
+      const av = '<span class="av sm" style="--av:' + AVBG[Math.abs(String(x.id).length + String(x.name).length) % AVBG.length] + '">' + avOf({ av: x.av }) + '</span>';
+      let btn = '';
+      if ((x.st === 'playing' || x.st === 'ended') && x.room && !g) btn = '<button class="btn alt sm" data-act="spec" data-c="' + esc(x.room) + '">👁 Ver</button>';
+      else if (x.st === 'lobby' && x.room && !g) btn = '<button class="btn alt sm" data-act="joinroom" data-c="' + esc(x.room) + '">Unirme</button>';
+      else if ((x.st === 'menu' || x.st === 'spec' || x.st === 'ended') && inLobbyMe) {
+        const sent = ui.invd[x.id] && Date.now() - ui.invd[x.id] < 20000;
+        btn = '<button class="btn sm' + (sent ? ' alt' : '') + '" data-act="invite" data-p="' + esc(x.id) + '"' + (sent ? ' disabled' : '') + '>' + (sent ? 'Invitación enviada' : 'Invitar') + '</button>';
+      }
+      const sub = (ST_TXT[x.st] || 'En línea') + ((x.st === 'playing' || x.st === 'lobby' || x.st === 'spec') && x.room ? ' · sala ' + esc(x.room) : '');
+      return '<li><span class="pl">' + av + '<span class="who2"><span>' + esc(x.name) + '</span><small>' + sub + '</small></span></span>' + btn + '</li>';
+    }).join('');
+    return '<h3><span class="dot"></span>En línea' + (list.length ? ' (' + list.length + ')' : '') + '</h3>' +
+      (list.length ? '<ul class="plist">' + rows + '</ul>' : '<p class="note" style="margin:6px 0 0">' + (ui.name && ui.name.trim() ? 'Nadie más tiene la app abierta ahora. Cuando alguien entre, aparecerá aquí.' : 'Escribe tu nombre para aparecer en línea y ver quién más está.') + '</p>') +
+      (list.length && !inLobbyMe && !g ? '<p class="note" style="margin:8px 0 0">Para invitar a alguien, primero crea una sala. Si ya están jugando, puedes verlos con «👁 Ver».</p>' : '');
+  }
+  const onlineBox = () => (P2P && window.VIRUS_PRES) ? '<div class="card-box onl" id="onl">' + onlineInner() + '</div>' : '';
+  function renderOnline() { const el = document.getElementById('onl'); if (el) el.innerHTML = onlineInner(); }
+  function specBar() {
+    const who = g.order.indexOf(ui.vp) >= 0 ? ui.vp : g.order[0];
+    return '<div class="specbar"><b>👁 Estás viendo la partida</b><p class="note">Mesa vista desde el lugar de ' + esc(shortName(who)) + '. Toca a otro jugador para cambiar. Las cartas en mano no se ven.</p></div>';
+  }
+  function showInvite(m) {
+    if (!m || !m.from || !/^[A-Z0-9]{4}$/.test(String(m.code || ''))) return;
+    ui.lastInv = { from: String(m.from.name || 'Alguien').slice(0, 16), code: String(m.code), id: m.from.id };
+    drawInvite();
+    try { if (alertsOn()) { beep(); navigator.vibrate && navigator.vibrate([120, 80, 120]); } } catch (e) { }
+    clearTimeout(showInvite.t); showInvite.t = setTimeout(() => { ui.lastInv = null; drawInvite(); }, 60000);
+  }
+  function drawInvite() {
+    let el = document.getElementById('invtoast');
+    const v = ui.lastInv;
+    if (!v) { if (el) el.remove(); return; }
+    if (!el) { el = document.createElement('div'); el.id = 'invtoast'; el.setAttribute('role', 'alert'); document.body.appendChild(el); el.addEventListener('click', ev => { const b = ev.target.closest('[data-iact]'); if (b) invAct(b.dataset.iact); }); }
+    const busyPlaying = !!(g && g.players && g.players[me] && g.status !== 'lobby');
+    el.innerHTML = '<p>🎉 ' + esc(v.from) + ' te invita a jugar · sala <b>' + esc(v.code) + '</b></p>' +
+      (busyPlaying ? '<p class="note" style="font-weight:400">Estás en una partida: termínala para poder unirte.</p><div class="bar"><button class="btn alt" data-iact="no">Cerrar</button></div>'
+        : '<div class="bar"><button class="btn" data-iact="yes">Unirme</button><button class="btn alt" data-iact="no">Ahora no</button></div>');
+  }
+  async function invAct(a) {
+    const v = ui.lastInv; ui.lastInv = null; drawInvite();
+    if (a !== 'yes' || !v) return;
+    if (!ui.name.trim()) { ui.code = v.code; ui.invite = v.code; return render(); }
+    if (g && g.players && g.players[me] && g.status === 'lobby' && g.code === v.code) return;
+    if (g) { await leave(); }
+    ui.code = v.code; await join(v.code, false);
+  }
+  function presProfile() {
+    if (!ui.name || !ui.name.trim()) return null;
+    let st = 'menu', room = null, n = 0;
+    if (g) {
+      room = g.code; n = Object.keys(g.players || {}).length;
+      st = isSpec() ? 'spec' : (g.status === 'lobby' ? 'lobby' : g.status === 'playing' ? 'playing' : 'ended');
+    }
+    return { name: ui.name.trim().slice(0, 16), av: (g && g.players && g.players[me] && g.players[me].av) || ui.av, st, room, n };
+  }
+  let presKey = '';
+  function presTouch() {
+    if (!P2P || !window.VIRUS_PRES) return;
+    const p = presProfile(), k = JSON.stringify(p);
+    if (k === presKey) return;
+    presKey = k; try { window.VIRUS_PRES.touch(); } catch (e) { }
+  }
+  function presStart() {
+    if (!P2P || !window.VIRUS_PRES || presStart.done) return; presStart.done = true;
+    window.VIRUS_PRES.start(presProfile, list => { ui.online = list; renderOnline(); }, showInvite);
   }
 
   function entryHTML() {
@@ -3585,7 +3814,8 @@ if (typeof module !== 'undefined') module.exports = Bot;
       '<div class="note" style="text-align:center">o entra a una sala</div>' +
       '<div class="row"><input id="cd" class="code-in" type="text" maxlength="4" autocomplete="off" placeholder="CÓDIGO" value="' + esc(ui.code) + '">' +
       '<button class="btn alt" data-act="join"' + (db ? '' : ' disabled') + '>Entrar</button></div>' +
-      (ui.err ? '<p class="err">' + esc(ui.err) + '</p>' : '') + note + '</div>' + '<div class="card-box">' + statsBtn() + histBtn() + '</div>' + verBox() + rulesHTML();
+      (P2P ? '<button class="btn alt" data-act="speccode"' + (db ? '' : ' disabled') + '>👁 Solo ver esta partida</button>' : '') +
+      (ui.err ? '<p class="err">' + esc(ui.err) + '</p>' : '') + note + '</div>' + onlineBox() + '<div class="card-box">' + statsBtn() + histBtn() + '</div>' + verBox() + rulesHTML();
   }
 
   const OPTS = [
@@ -3632,6 +3862,7 @@ if (typeof module !== 'undefined') module.exports = Bot;
       '<a class="btn wa" href="' + esc(waHref()) + '" target="_blank" rel="noopener">Compartir por WhatsApp</a>' +
       '<button class="btn alt" data-act="copy">' + (ui.copied === 'ok' ? '¡Copiado!' : 'Copiar enlace') + '</button></div>' + manual +
       '<p class="note" style="margin:8px 0 0">' + (P2P ? (SHARE_URL ? 'Tus amigos solo abren el enlace: no necesitan cuenta de nada.' : 'Estás abriendo el archivo desde tu equipo: para invitar con un enlace, primero sube la página a un hosting. Mientras tanto, pasa el código de la sala.') : 'Tus amigos necesitan acceso de colaborador a esta página para poder jugar.') + '</p></div>' +
+      onlineBox() +
       '<div class="card-box"><h3>Jugadores (' + ids.length + ')</h3><ul class="plist">' + list + '</ul>' +
       (host ? '<div class="bar"><button class="btn alt" data-act="addbot"' + (ids.length >= 6 ? ' disabled' : '') + '>Agregar bot</button></div>' +
         '<p class="note" style="margin:8px 0 0">' + (P2P ? 'Tu navegador es el anfitrión: no cierres esta página mientras juegan (si la cierras, al reabrirla la partida continúa).' : 'Los bots juegan desde tu navegador: deja esta página abierta mientras juegan.') + '</p>' : '') + '</div>' +
@@ -3849,7 +4080,7 @@ if (typeof module !== 'undefined') module.exports = Bot;
   }
   document.addEventListener('visibilitychange', () => { if (!document.hidden) stopTitle(); });
   function alertDetect() {
-    if (!g || g.status !== 'playing') { alertKey = null; stopTitle(); return; }
+    if (isSpec() || !g || g.status !== 'playing') { alertKey = null; stopTitle(); return; }
     const key = iDefend() ? 'd:' + g.seq : (myTurn() ? 't:' + g.seq + ':' + g.turn : '');
     if (alertKey === null) { alertKey = key; return; } // al entrar a la partida no se avisa por lo que ya estaba
     if (key === alertKey) return;
@@ -3874,6 +4105,7 @@ if (typeof module !== 'undefined') module.exports = Bot;
   }
   let sfxEndKey = null, sfxEndInit = false;
   function sfxEndDetect() { // fanfarria al ganar y tono triste al perder (no al entrar a una partida que ya había terminado)
+    if (isSpec()) return;
     if (!g) { sfxEndInit = false; sfxEndKey = null; return; }
     const key = g.status === 'ended' ? g.code + ':' + (g.winner || '') + ':' + JSON.stringify(g.score || {}) : null;
     if (!sfxEndInit) { sfxEndInit = true; sfxEndKey = key; return; }
@@ -3957,6 +4189,7 @@ if (typeof module !== 'undefined') module.exports = Bot;
     return g.order.map(u => g.players[u].name + ': ' + (g.bodies[u].map(s => { const sx = E.st(s), v = s.m.find(x => x.t === 'v'); return E.ONAME[s.o.c] + (sx === 'infected' ? ' (infectado' + (v && v.ev ? ' con virus evolucionado' : '') + ')' : sx === 'vacc' ? ' (vacunado)' : sx === 'immune' ? ' (inmune)' : ''); }).join(', ') || 'sin órganos'));
   }
   function histTrack() { // cada teléfono va guardando las jugadas completas (el juego solo conserva las últimas 80)
+    if (isSpec()) return;
     if (!g || !Array.isArray(g.log) || !g.players) return;
     if (g.status === 'lobby') { if (H.rec) hFlush(); H.rec = null; H.lines = []; H.prev = []; H.seq = -1; H.st = ''; return; }
     if (g.status !== 'playing' && g.status !== 'ended') return;
@@ -4142,6 +4375,7 @@ if (typeof module !== 'undefined') module.exports = Bot;
 
   function menuHTML() {
     if (!ui.menu) return '';
+    if (isSpec()) return '<div class="menupanel"><button class="btn alt" data-act="hist">📜 Ver historial de jugadas</button><button class="btn alt" data-act="leave">Dejar de ver la partida</button><p class="note">Estás de espectador: no ves las cartas en la mano de nadie y no puedes jugar.</p></div>';
     const host = g.host === me;
     const c = ui.confirm;
     const heir = (P2P && host) ? heirOf(g) : null;
@@ -4155,14 +4389,15 @@ if (typeof module !== 'undefined') module.exports = Bot;
       (heir ? '<p class="note">Si sales, la partida sigue con los demás y tu lugar queda como ausente.</p>' : (!(P2P && host) ? '<p class="note">Si sales, los demás siguen sin ti. Puedes volver a entrar con el código.</p>' : '')) + '</div>';
   }
   function gameHTML() {
-    const mt = myTurn();
-    const n = g.order.length, mi = g.order.indexOf(me);
+    const mt = myTurn(), spec = isSpec();
+    const vp = spec ? (g.order.indexOf(ui.vp) >= 0 ? ui.vp : g.order[0]) : me; // el espectador ve la mesa desde el lugar de un jugador
+    const n = g.order.length, mi = g.order.indexOf(vp);
     const others = [];
     for (let k = 1; k < n; k++) others.push(g.order[(mi + k) % n]);
     const LY = { 1: { l: [], t: [0], r: [] }, 2: { l: [0], t: [], r: [1] }, 3: { l: [0], t: [1], r: [2] }, 4: { l: [0], t: [1, 2], r: [3] }, 5: { l: [0], t: [1, 2, 3], r: [4] } }[others.length];
     const part = (idxs, pos) => idxs.map(i => seatBlock(others[i], pos)).join('');
     const sides = LY.l.length || LY.r.length;
-    const topTxt = g.status === 'ended' ? 'Partida terminada' : mt ? 'Tu turno' : 'Turno de ' + esc(shortName(g.order[g.turn]));
+    const topTxt = g.status === 'ended' ? 'Partida terminada' : mt ? 'Tu turno' : (spec ? '👁 Turno de ' : 'Turno de ') + esc(shortName(g.order[g.turn]));
     const lastLog = g.log && g.log.length ? g.log[g.log.length - 1] : '';
     const shown = fxHold.length ? g.discard.filter(c => fxHold.indexOf(c.i) < 0) : g.discard; // la carta que está volando aún no aparece en el descarte
     const top = shown.length ? shown[shown.length - 1] : null;
@@ -4170,7 +4405,8 @@ if (typeof module !== 'undefined') module.exports = Bot;
     let overlay = '';
     if (g.status === 'ended') {
       const won = iWon(), tw = !!g.winTeam, wn = tw ? g.winTeam.map(shortName).join(' y ') : '';
-      overlay = '<div class="overlay"><div class="card-box banner"><h2>' + (tw ? (won ? '¡Ganó tu equipo!' : 'Ganó el equipo de ' + esc(wn)) : (won ? '¡Ganaste!' : esc(shortName(g.winner)) + ' ganó')) + '</h2>' +
+      if (spec) overlay = '<div class="overlay"><div class="card-box banner"><h2>' + (tw ? 'Ganó el equipo de ' + esc(wn) : esc(shortName(g.winner)) + ' ganó') + '</h2><p class="note">La partida terminó. Cuando quieras, sal y arma una sala para invitarlos a jugar contigo.</p><div class="bar"><button class="btn" data-act="leave">Salir</button></div></div></div>';
+      else overlay = '<div class="overlay"><div class="card-box banner"><h2>' + (tw ? (won ? '¡Ganó tu equipo!' : 'Ganó el equipo de ' + esc(wn)) : (won ? '¡Ganaste!' : esc(shortName(g.winner)) + ' ganó')) + '</h2>' +
         '<p class="note">' + (tw ? (g.winner === me ? 'Completaste un cuerpo sano y tu equipo gana.' : esc(shortName(g.winner)) + ' completó un cuerpo sano y el equipo gana.') : (won ? 'Completaste un cuerpo sano.' : 'Completó un cuerpo sano.')) + '</p>' + scoreLine() + '<div class="bar">' +
         '<button class="btn alt" data-act="share"' + (ui.sharing ? ' disabled' : '') + '>' + (ui.sharing ? 'Preparando…' : '📤 Compartir resultado') + '</button>' +
         (g.host === me ? '<button class="btn" data-act="again">Nueva partida</button>' : '<button class="btn alt" disabled>Esperando al anfitrión</button>') +
@@ -4181,7 +4417,7 @@ if (typeof module !== 'undefined') module.exports = Bot;
         (suit ? '<div class="askcard">' + Art.svg(suit, { label: 'Traje de protección' }) + '</div>' : '') +
         '<div class="bar wrapbar"><button class="btn" data-act="suit-yes">Usar Traje y robar carta</button><button class="btn alt" data-act="suit-no">Dejar pasar</button></div></div></div>';
     }
-    return '<div class="top"><span class="turn' + (mt ? ' mine' : '') + '">' + topTxt + '<span id="tt"></span></span><span class="topr"><span class="code">' + esc(g.code) + '</span>' + voiceBtn() + reactBtn() + '<button class="menubtn" data-act="menu" aria-label="Menú" aria-expanded="' + ui.menu + '">⋯</button></span></div>' + menuHTML() +
+    return '<div class="top"><span class="turn' + (mt ? ' mine' : '') + '">' + topTxt + '<span id="tt"></span></span><span class="topr"><span class="code">' + esc(g.code) + '</span>' + (spec ? '' : voiceBtn() + reactBtn()) + '<button class="menubtn" data-act="menu" aria-label="Menú" aria-expanded="' + ui.menu + '">⋯</button></span></div>' + menuHTML() +
       '<div class="felt">' +
       '<div class="stage" style="--side:' + (sides ? '92px' : '0px') + '">' +
       '<div class="row-top">' + part(LY.t, 'top') + '</div>' +
@@ -4193,8 +4429,8 @@ if (typeof module !== 'undefined') module.exports = Bot;
       '<div class="last">' + esc(lastLog) + '</div>' +
       '<button class="loglink" data-act="hist">📜 Historial</button></div>' +
       '<div class="col-right">' + part(LY.r, 'right') + '</div></div>' +
-      '<div class="mine-row">' + seatBlock(me, 'me') + '</div>' + overlay + '</div>' + reactTray() + helpHTML() + historyHTML() +
-      (g.status === 'playing' ? trayHTML() : '');
+      '<div class="mine-row">' + seatBlock(vp, 'me') + '</div>' + overlay + '</div>' + (spec ? '' : reactTray()) + helpHTML() + historyHTML() +
+      (spec ? specBar() : (g.status === 'playing' ? trayHTML() : ''));
   }
 
   let clockTimer = null, clockKey = '', clockStart = 0;
@@ -4235,6 +4471,7 @@ if (typeof module !== 'undefined') module.exports = Bot;
     scheduleBot();
     scheduleEnforcer();
     syncClock();
+    presTouch();
     if (fxNew) fxPlay(fxNew);
     fxHide();
   }
@@ -4261,6 +4498,8 @@ if (typeof module !== 'undefined') module.exports = Bot;
   ['pointerup', 'pointercancel', 'pointerleave'].forEach(n => app.addEventListener(n, lpStop));
   app.addEventListener('contextmenu', e => { const b = e.target.closest('[data-act=card]'); if (b) { e.preventDefault(); lpStop(); if (!ui.help) showHelp(+b.dataset.i); } });
   app.addEventListener('change', e => { const t = e.target; if (t && t.dataset && t.dataset.photo) { const f = t.files && t.files[0]; t.value = ''; processPhoto(f); } });
+  let nmT = null;
+  app.addEventListener('input', e => { const t = e.target; if (t && t.id === 'nm') { ui.name = t.value; store.set('virus.name', ui.name); clearTimeout(nmT); nmT = setTimeout(() => { presTouch(); renderOnline(); }, 700); } });
   app.addEventListener('input', e => { const t = e.target; if (t && t.dataset && t.dataset.vol === 'sfx') store.set('virus.sfxvol', String(t.value / 100)); });
   app.addEventListener('change', e => { const t = e.target; if (t && t.dataset && t.dataset.vol === 'sfx') sfxPlay('med'); });
   document.addEventListener('pointerdown', () => { if (typeof Sfx !== 'undefined') Sfx.unlock(); }, { once: true, capture: true }); // el navegador solo deja sonar tras un toque
@@ -4289,6 +4528,11 @@ if (typeof module !== 'undefined') module.exports = Bot;
     if (act === 'reload') { try { location.reload(); } catch (e) { } return; }
     if (act === 'perm-manage') { return (async () => { try { await perm.manage(); } catch (e) { } await retryDb(); })(); }
     if (act === 'perm-request') { return (async () => { try { await perm.request(['db', 'user']); } catch (e) { } await retryDb(); })(); }
+    if (act === 'spec') return spectate(t.dataset.c);
+    if (act === 'speccode') { readInputs(); return spectate(ui.code); }
+    if (act === 'joinroom') { ui.code = t.dataset.c; return join(t.dataset.c, false); }
+    if (act === 'vp') { ui.vp = t.dataset.p; return render(); }
+    if (act === 'invite') { const to = t.dataset.p; if (g && window.VIRUS_PRES && window.VIRUS_PRES.invite(to, g.code, 'play')) { ui.invd[to] = Date.now(); renderOnline(); setTimeout(renderOnline, 20500); } else { ui.err = 'No se pudo mandar la invitación. Inténtalo otra vez.'; render(); } return; }
     if (act === 'create') return createRoom();
     if (act === 'join') { readInputs(); return join(ui.code, false); }
     if (act === 'leave') return leave();
