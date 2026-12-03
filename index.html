@@ -6,7 +6,7 @@
 <title>Virus!</title>
 <meta name="description" content="Virus! el juego de cartas, en línea y sin cuentas">
 <meta name="theme-color" content="#0F473A">
-<script>window.VIRUS_BUILD='03-dic 11:30';</script>
+<script>window.VIRUS_BUILD='03-dic 13:10';</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -364,6 +364,13 @@ details.log div { padding: 2px 0; }
 /* ---- frases rápidas ---- */
 .reacttray { flex-wrap: wrap; width: min(304px, calc(100vw - 16px)); }
 .reacttray .rphr { display: flex; flex-wrap: wrap; gap: 4px; width: 100%; margin-top: 2px; }
+.hinttray { flex-direction: column; gap: 6px; }
+.hinttray .hn { margin: 2px 4px; font-size: 13px; font-weight: 700; color: #fff; }
+.hinttray .hn.sm { font-size: 12px; font-weight: 500; opacity: .8; }
+.reacttray.hinttray button.hb { width: 100%; height: auto; min-height: 40px; padding: 8px 12px; font-size: 15px; font-weight: 700; color: #fff; text-align: left; }
+.hinttray .hb small { font-weight: 500; opacity: .75; }
+.hinttray .hb.on { background: #B3341F; }
+.hinttray .hb.off { background: rgba(255,255,255,.16); text-align: center; }
 .reacttray .rphr button { width: auto; height: 34px; padding: 0 10px; font-size: 13px; font-weight: 700; color: #fff; }
 .rfx.txt { width: auto; max-width: 220px; }
 .rfx.txt span { font-size: 15px; font-weight: 800; background: #fff; color: #12212C; padding: 6px 12px; border-radius: 14px; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .4)); white-space: nowrap; }
@@ -2829,8 +2836,20 @@ const Bot = (function () {
   }
 
   // Qué tan valiosa es una carta para guardarla «para luego» (más alto = más vale la pena conservarla). Solo se usa al descartar.
+  // Sugerencia de los humanos: «échale algo a fulanito, que ya va a ganar». Dura 2 rondas o hasta que alguien la quite.
+  const HINT_ROUNDS = 2;
+  function activeHint(g, u) {
+    const H = g.hint;
+    if (!H || !H.t || g.status !== 'playing' || !g.order || g.order.indexOf(H.t) < 0) return null;
+    const age = (g.turns || 0) - (H.at || 0);
+    if (age < 0 || age >= g.order.length * HINT_ROUNDS) return null;
+    if (H.t === u || E.mate(g, u, H.t)) return null;
+    return H.t;
+  }
+  const HINT_KEEP = ['steal', 'thief', 'unimmune', 'error', 'swap', 'alien', 'glove', 'spread', 'failed'];
+  const keepValue = (g, u, c) => keepValue0(g, u, c) + (activeHint(g, u) ? (c.t === 'v' ? 1.2 : (c.t === 'x' && HINT_KEEP.indexOf(c.k) >= 0 ? 0.8 : 0)) : 0); // con una sugerencia activa guarda las cartas que sirven para frenar
   const KEEP_MIN = 3.0; // desde este valor una carta se considera «para guardar»
-  function keepValue(g, u, c) {
+  function keepValue0(g, u, c) {
     const body = g.bodies[u], rivals = g.order.filter(p => p !== u && !E.mate(g, u, p)), goal = E.goal(g);
     const rivalHas = pred => rivals.some(p => g.bodies[p].some(sl => pred(sl)));
     const myInf = body.some(sl => E.st(sl) === 'infected'), myVirus = body.some(sl => sl.m.some(x => x.t === 'v'));
@@ -2885,8 +2904,9 @@ const Bot = (function () {
     const goal = E.goal(g), nPl = g.order.length, iu = g.order.indexOf(u);
     let p1 = null; // Experto: el jugador a un órgano de ganar que tira primero después de mí (a los demás los frenará quien tire antes que ellos)
     if (cfg.block) for (let k = 1; k < nPl; k++) { const p = g.order[(iu + k) % nPl]; if (!E.mate(g, u, p) && S(g, p).h >= goal - 1) { p1 = p; break; } }
+    const hint = activeHint(g, u), hs0 = hint ? S(g, hint).s : 0;
     const moves = legalMoves(g, u), cands = []; let winMove = null;
-    if (cfg.rnd && Math.random() < cfg.rnd) { // nivel fácil: a veces juega sin pensar
+    if (cfg.rnd && !hint && Math.random() < cfg.rnd) { // nivel fácil: a veces juega sin pensar
       if (moves.length && Math.random() < 0.6) { const m = moves[Math.floor(Math.random() * moves.length)]; return { type: 'play', cardId: m.c.i, a: m.a }; }
       if (!ex) { const ids = hand.slice().sort(() => Math.random() - 0.5).slice(0, 1 + Math.floor(Math.random() * 3)).map(c => c.i); return { type: 'discard', ids }; }
     }
@@ -2904,10 +2924,15 @@ const Bot = (function () {
       if (k === 'apparition') d += 3;
       if (best[m.c.i] === undefined || d > best[m.c.i]) best[m.c.i] = d;
       if (!top || d > top.d) top = { d, m };
-      cands.push({ d, m, dg: (cfg.danger && r.g.status === 'playing') ? dangerSum(r.g, u, dpool, cfg.floor) : 0, blk: !!(p1 && r.g.status === 'playing' && (S(r.g, p1).h < goal - 1 || r.g.hands[p1].length === 0 || m.c.k === 'glove')) }); // el guante también frena: los demás pierden la mano y el turno
+      cands.push({ hurt: !!(hint && r.g.status === 'playing' && (S(r.g, hint).s < hs0 - 0.5 || k === 'glove')), d, m, dg: (cfg.danger && r.g.status === 'playing') ? dangerSum(r.g, u, dpool, cfg.floor) : 0, blk: !!(p1 && r.g.status === 'playing' && (S(r.g, p1).h < goal - 1 || r.g.hands[p1].length === 0 || m.c.k === 'glove')) }); // el guante también frena: los demás pierden la mano y el turno
     });
     if (winMove) return { type: 'play', cardId: winMove.c.i, a: winMove.a };
-    if (p1 && cands.some(x => x.blk)) {
+    let hinted = false;
+    if (hint) { // los humanos pidieron frenar a alguien: si alguna jugada lo perjudica de verdad, se hace (siempre que no sea suicida)
+      const hs = cands.filter(x => x.hurt), bh = hs.reduce((a, x) => (!a || x.d > a.d ? x : a), null);
+      if (bh && bh.d > -80) { cands.length = 0; hs.forEach(x => cands.push(x)); top = bh.d <= 0.5 ? { d: 1, m: bh.m } : bh; hinted = true; }
+    }
+    if (!hinted && p1 && cands.some(x => x.blk)) {
       const bl = cands.filter(x => x.blk), bestBl = bl.reduce((a, x) => (!a || x.d > a.d ? x : a), null);
       if (bestBl && bestBl.d > -80) { cands.length = 0; bl.forEach(x => cands.push(x)); top = bestBl; if (top.d <= 0.5) top = { d: 1, m: top.m }; } // frenarlo vale más que mejorar mi propia posición
     }
@@ -3697,7 +3722,7 @@ if (typeof module !== 'undefined') module.exports = Bot;
     const curse = E.cursed(g, pid) ? '<span class="curse" role="img" aria-label="Truco o trato: no puede ganar" title="Truco o trato: no puede ganar">' + (g.curse.card ? Art.svg(g.curse.card, { marks: false }) : '🎃') + '</span>' : '';
     const organs = body.length ? body.map((sl, i) => organTile(sl, pid, i, (mine || pos === 'me') ? 'lg' : 'sm')).join('') : '<span class="empty">Sin órganos</span>';
     return '<div data-seat="' + esc(pid) + '" class="seat ' + (pos === 'left' || pos === 'right' ? 'side ' : '') + (idle ? 'idle ' : '') + (turn ? 'turn ' : '') + (errT ? 'target' : '') + '"' + (errT ? ' data-act="player" data-p="' + esc(pid) + '"' : (isSpec() && pos !== 'me' ? ' data-act="vp" data-p="' + esc(pid) + '"' : '')) + '>' +
-      '<div class="plate"><span class="av" style="--av:' + col + '">' + (pl.av || isPhoto(pl.ph) ? avOf(pl) : esc(shortName(pid).charAt(0))) + '</span><span class="who"><span class="nm">' + (mine ? 'Tú' : esc(shortName(pid))) + teamBadge(pid) + (pl.bot ? ' <small>🤖</small>' : '') + (idle ? ' <small title="Lleva varios turnos sin jugar">💤</small>' : '') + '</span><span class="sub">' + cnt + pips + '</span></span>' + curse + '</div>' +
+      '<div class="plate"><span class="av" style="--av:' + col + '">' + (pl.av || isPhoto(pl.ph) ? avOf(pl) : esc(shortName(pid).charAt(0))) + '</span><span class="who"><span class="nm">' + (mine ? 'Tú' : esc(shortName(pid))) + teamBadge(pid) + (hintOn(pid) ? ' <small title="Los bots intentan frenarlo">🎯</small>' : '') + (pl.bot ? ' <small>🤖</small>' : '') + (idle ? ' <small title="Lleva varios turnos sin jugar">💤</small>' : '') + '</span><span class="sub">' + cnt + pips + '</span></span>' + curse + '</div>' +
       '<div class="obody">' + organs + '</div></div>';
   }
 
@@ -4023,6 +4048,22 @@ if (typeof module !== 'undefined') module.exports = Bot;
   const isNos = () => !!(g && g.players && g.players[me] && NOS_AV.indexOf(g.players[me].av) >= 0);
   const isPhrase = e => PHRASES.indexOf(e) >= 0 || NOS_PHRASES.indexOf(e) >= 0;
   const okReact = e => REACTS.indexOf(e) >= 0 || isPhrase(e);
+  // ---------- sugerencias a los bots ----------
+  const hintAlive = () => { const H = g && g.hint; if (!H || !H.t) return false; const age = (g.turns || 0) - (H.at || 0); return age >= 0 && age < g.order.length * 2; };
+  const hintOn = pid => !!(g && g.status === 'playing' && hintAlive() && g.hint.t === pid);
+  const hintTargets = () => g.order.filter(u => u !== me && !E.mate(g, me, u));
+  const hintBtn = () => (g.status === 'playing' && !isSpec() && g.order.some(isBot) && hintTargets().length) ? '<button class="menubtn rbtn' + (ui.hintOpen ? ' on' : '') + '" data-act="hintopen" aria-label="Sugerir a los bots a quién frenar" aria-expanded="' + !!ui.hintOpen + '">🎯</button>' : '';
+  const hintTray = () => (ui.hintOpen && g.status === 'playing' && !isSpec()) ? '<div class="reacttray hinttray"><p class="hn">🎯 Pídeles a los bots que frenen a…</p>' +
+    hintTargets().map(u => '<button class="hb' + (hintOn(u) ? ' on' : '') + '" data-act="hint" data-p="' + esc(u) + '">' + esc(shortName(u)) + ' <small>(' + S_h(u) + ' órg. sanos)</small></button>').join('') +
+    (hintAlive() ? '<button class="hb off" data-act="hint" data-p="">Quitar sugerencia</button>' : '') +
+    '<p class="hn sm">Los bots intentarán perjudicarlo con virus, robos o cambios si tienen con qué. Dura 2 rondas.</p></div>' : '';
+  const S_h = u => g.bodies[u].filter(sl => E.st(sl) !== 'infected').length;
+  async function sendHint(pid) {
+    ui.hintOpen = false;
+    if (!ref || !g || g.status !== 'playing' || isSpec()) return render();
+    try { await ref.update({ hint: pid ? { t: pid, by: me, at: g.turns || 0, id: me + ':' + Date.now() } : null }); } catch (err) { ui.err = 'No se pudo mandar la sugerencia.'; }
+    render();
+  }
   const reactBtn = () => '<button class="menubtn rbtn' + (ui.react ? ' on' : '') + '" data-act="react" aria-label="Reacciones" aria-expanded="' + !!ui.react + '">😀</button>';
   const reactTray = () => ui.react ? '<div class="reacttray">' + REACTS.map(e => '<button data-act="sendreact" data-e="' + e + '" aria-label="Enviar ' + e + '">' + e + '</button>').join('') + '<div class="rphr">' + PHRASES.map(e => '<button data-act="sendreact" data-e="' + esc(e) + '">' + esc(e) + '</button>')  .join('') + '</div>' + (isNos() ? '<div class="rphr nos"><small class="rlbl">Frases de Nosotros</small>' + NOS_PHRASES.map(e => '<button data-act="sendreact" data-e="' + esc(e) + '">' + esc(e) + '</button>').join('') + '</div>' : '') + '</div>' : '';
   let reactSeen = null, reactLast = 0;
@@ -4417,7 +4458,7 @@ if (typeof module !== 'undefined') module.exports = Bot;
         (suit ? '<div class="askcard">' + Art.svg(suit, { label: 'Traje de protección' }) + '</div>' : '') +
         '<div class="bar wrapbar"><button class="btn" data-act="suit-yes">Usar Traje y robar carta</button><button class="btn alt" data-act="suit-no">Dejar pasar</button></div></div></div>';
     }
-    return '<div class="top"><span class="turn' + (mt ? ' mine' : '') + '">' + topTxt + '<span id="tt"></span></span><span class="topr"><span class="code">' + esc(g.code) + '</span>' + (spec ? '' : voiceBtn() + reactBtn()) + '<button class="menubtn" data-act="menu" aria-label="Menú" aria-expanded="' + ui.menu + '">⋯</button></span></div>' + menuHTML() +
+    return '<div class="top"><span class="turn' + (mt ? ' mine' : '') + '">' + topTxt + '<span id="tt"></span></span><span class="topr"><span class="code">' + esc(g.code) + '</span>' + (spec ? '' : voiceBtn() + hintBtn() + reactBtn()) + '<button class="menubtn" data-act="menu" aria-label="Menú" aria-expanded="' + ui.menu + '">⋯</button></span></div>' + menuHTML() +
       '<div class="felt">' +
       '<div class="stage" style="--side:' + (sides ? '92px' : '0px') + '">' +
       '<div class="row-top">' + part(LY.t, 'top') + '</div>' +
@@ -4429,7 +4470,7 @@ if (typeof module !== 'undefined') module.exports = Bot;
       '<div class="last">' + esc(lastLog) + '</div>' +
       '<button class="loglink" data-act="hist">📜 Historial</button></div>' +
       '<div class="col-right">' + part(LY.r, 'right') + '</div></div>' +
-      '<div class="mine-row">' + seatBlock(vp, 'me') + '</div>' + overlay + '</div>' + (spec ? '' : reactTray()) + helpHTML() + historyHTML() +
+      '<div class="mine-row">' + seatBlock(vp, 'me') + '</div>' + overlay + '</div>' + (spec ? '' : reactTray() + hintTray()) + helpHTML() + historyHTML() +
       (spec ? specBar() : (g.status === 'playing' ? trayHTML() : ''));
   }
 
@@ -4509,7 +4550,9 @@ if (typeof module !== 'undefined') module.exports = Bot;
     const act = t.dataset.act;
     if (lpFired && act === 'card') { lpFired = false; return; } // el clic que sigue a una pulsación larga no juega la carta
     if (act === 'refreshapp') return hardRefresh();
-    if (act === 'react') { ui.react = !ui.react; return render(); }
+    if (act === 'react') { ui.react = !ui.react; ui.hintOpen = false; return render(); }
+    if (act === 'hintopen') { ui.hintOpen = !ui.hintOpen; ui.react = false; return render(); }
+    if (act === 'hint') return sendHint(t.dataset.p);
     if (act === 'sendreact') return sendReact(t.dataset.e);
     if (act === 'alerts') { store.set('virus.alerts', alertsOn() ? '0' : '1'); if (alertsOn()) { beep(); try { navigator.vibrate && navigator.vibrate(120); } catch (e2) { } } return render(); }
     if (act === 'notifperm') return askNotif();
