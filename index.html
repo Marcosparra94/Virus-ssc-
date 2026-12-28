@@ -6,7 +6,7 @@
 <title>Virus!</title>
 <meta name="description" content="Virus! el juego de cartas, en línea y sin cuentas">
 <meta name="theme-color" content="#0F473A">
-<script>window.VIRUS_BUILD='03-dic 13:10';</script>
+<script>window.VIRUS_BUILD='28-dic 14:40';</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -442,6 +442,30 @@ details.log div { padding: 2px 0; }
 #invtoast .bar { display: flex; gap: 8px; }
 #invtoast .bar .btn { flex: 1; }
 #invtoast .btn.alt { background: #fff; color: #0e3b2c; border-color: #fff; }
+.gh { position: fixed; z-index: 39; pointer-events: none; transform-origin: center; }
+.gh svg { display: block; width: 100%; height: auto; }
+.bigs { font-size: 38px; line-height: 44px; display: block; text-align: center; } .bigs.xl { font-size: 62px; line-height: 72px; }
+.pt { position: fixed; z-index: 41; pointer-events: none; font-size: 16px; line-height: 18px; width: 18px; text-align: center; }
+.cf { position: fixed; z-index: 70; top: 0; width: 9px; height: 14px; pointer-events: none; border-radius: 2px; }
+.perb { display: inline-block; margin: 0 0 0 6px; padding: 4px 9px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--ink); font: inherit; font-size: 12.5px; font-weight: 600; white-space: nowrap; } .perb:disabled { opacity: 1; }
+.plist .pl { flex-wrap: wrap; row-gap: 4px; }
+.netl { list-style: none; margin: 10px 0 0; padding: 0; font-size: 14px; line-height: 1.4; display: grid; gap: 6px; }
+#rep { position: fixed; inset: 0; z-index: 65; background: #0b161c; color: #e4edf1; display: flex; justify-content: center; }
+#rep .rbox { width: 100%; max-width: 560px; display: flex; flex-direction: column; padding: calc(10px + env(safe-area-inset-top, 0px)) 12px calc(10px + env(safe-area-inset-bottom, 0px)); min-height: 0; }
+#rep .histhead h3 { color: #fff; } #rep .menubtn { background: #1c303b; color: #fff; border-color: #2f4450; }
+.rgraph { display: block; width: 100%; background: #13222b; border-radius: 12px; touch-action: none; flex: none; } .rgraph text { font-size: 10px; fill: #a9bcc6; }
+.rwait { background: #13222b; border-radius: 12px; padding: 34px 12px; text-align: center; font-size: 14px; color: #a9bcc6; flex: none; }
+.rbody { overflow-y: auto; flex: 1; min-height: 0; padding: 8px 0; }
+.rkeys { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; } .rkeys button { flex: 0 0 auto; text-align: left; border: 1.5px solid #2f4450; background: #13222b; color: #fff; border-radius: 10px; padding: 7px 10px; font: inherit; font-size: 13px; } .rkeys button.on { border-color: #fff; } .rkeys small { display: block; color: #a9bcc6; font-size: 12px; }
+.rplay { display: flex; gap: 10px; align-items: center; min-height: 84px; background: #13222b; border-radius: 12px; padding: 8px 10px; font-size: 14px; line-height: 1.35; } .rplay p { margin: 0 0 3px; } .rcards { display: flex; gap: 3px; flex: none; } .rc { width: 46px; } .rcards .rc:nth-child(n+2) { margin-left: -22px; }
+.rrow { display: grid; grid-template-columns: 82px 1fr auto; gap: 8px; align-items: center; padding: 8px 6px; border-bottom: 1px solid #1f343f; } .rrow.on { background: #17303a; border-radius: 10px; }
+.rwho { display: grid; justify-items: center; gap: 1px; font-size: 12.5px; text-align: center; } .rwho b { font-size: 15px; font-variant-numeric: tabular-nums; } .rnm { max-width: 82px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .rnm i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; }
+.rav { width: 32px; height: 32px; font-size: 24px; line-height: 32px; display: block; } .rav svg, .rav img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.rbod { display: flex; flex-wrap: wrap; gap: 5px; } .rbod small { color: #8fa5b0; } .ro { width: 34px; } .roa { display: block; border-radius: 5px; } .ro.infected .roa { box-shadow: 0 0 0 2px #E04652; } .ro.vacc .roa { box-shadow: 0 0 0 2px #5C8FE0; } .ro.immune .roa { box-shadow: 0 0 0 2px #F2C230; } .rat { display: flex; gap: 2px; justify-content: center; margin-top: 3px; min-height: 21px; } .rm { width: 15px; }
+#rep svg:not(.rgraph) { display: block; width: 100%; height: auto; }
+.rhand { display: flex; } .rh { width: 24px; } .rh + .rh { margin-left: -5px; }
+.rnote { font-size: 12px; color: #8fa5b0; margin: 10px 2px; }
+.rctl { display: flex; align-items: center; justify-content: center; gap: 8px; padding-top: 8px; flex: none; } .rctl button { min-width: 44px; height: 44px; border-radius: 12px; border: 0; background: #1c303b; color: #fff; font-size: 17px; } .rctl .big { background: #1E8A91; min-width: 60px; } .rctl span { font-size: 13px; color: #a9bcc6; min-width: 66px; text-align: right; font-variant-numeric: tabular-nums; }
 </style>
 </head>
 <body>
@@ -480,13 +504,28 @@ details.log div { padding: 2px 0; }
     return a;
   }
 
+  // Servidor puente propio (opcional): si en el repositorio existe conexion.json, se usa ese además de los públicos.
+  // Formato: {"url":"https://...credenciales"} (devuelve la lista) o {"iceServers":[{"urls":"...","username":"...","credential":"..."}]}
+  let OWN = [];
+  const okIce = a => (Array.isArray(a) ? a : []).filter(x => x && (typeof x.urls === 'string' || Array.isArray(x.urls))).slice(0, 8);
+  try { const s = JSON.parse(store.get('virus.ice')); if (s && Date.now() - s.t < 12 * 36e5) OWN = okIce(s.a); } catch (e) { }
+  const ICE_READY = (async () => {
+    if (location.protocol.indexOf('http') !== 0) return;
+    try {
+      const r = await fetch('conexion.json', { cache: 'no-cache' }); if (!r.ok) { OWN = []; store.del('virus.ice'); return; }
+      const c = await r.json(); let a = c.iceServers;
+      if (c.url && /^https:\/\//.test(c.url)) { const q = await fetch(c.url); if (!q.ok) return; a = await q.json(); }
+      a = okIce(a); if (a.length) { OWN = a; store.set('virus.ice', JSON.stringify({ t: Date.now(), a })); }
+    } catch (e) { }
+  })();
   function peerOpts() {
     const o = { debug: 0 };
     if (PS) { const p = PS.split(':'); o.host = p[0]; o.port = +p[1]; o.path = '/'; o.secure = false; o.config = { iceServers: [] }; }
-    else o.config = { iceServers: [
+    else o.config = { iceServers: OWN.concat([
+      { urls: 'stun:stun.cloudflare.com:3478' },
       { urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }, { urls: 'stun:global.stun.twilio.com:3478' },
       { urls: ['turn:eu-0.turn.peerjs.com:3478', 'turn:us-0.turn.peerjs.com:3478'], username: 'peerjs', credential: 'peerjsp' }
-    ] };
+    ]) };
     return o;
   }
 
@@ -799,20 +838,54 @@ details.log div { padding: 2px 0; }
     const lost = () => { if (N.conn !== conn || N.leaving) return; if (!N.lostAt) N.lostAt = Date.now(); setStatus('reconnecting'); scheduleRetry(code); };
     conn.on('close', lost); conn.on('error', lost);
   }
-  function scheduleRetry(code) {
+  function scheduleRetry(code, wait, hard) {
     if (N.retry || N.role !== 'guest' || N.code !== code) return;
     N.retry = setTimeout(() => {
       N.retry = null;
       if (N.role !== 'guest' || N.code !== code) return;
       const p = N.peer;
       try {
-        if (p && !p.destroyed && !p.disconnected) attach(p, code, null);
+        if (!hard && p && !p.destroyed && !p.disconnected) attach(p, code, null);
         else { if (p && !p.destroyed) p.destroy(); const np = new Peer(undefined, peerOpts()); N.peer = np; wirePeer(np); np.on('open', () => attach(np, code, null)); np.on('error', () => { }); }
       } catch (e) { }
       // si no hay respuesta, vuelve a intentar
       N.retry = setTimeout(() => { N.retry = null; if (N.status === 'reconnecting') scheduleRetry(code); }, 6000);
-    }, 2500);
+    }, wait || 2500);
   }
+  // Al cambiar de red (wifi ↔ datos) o volver a la app se reconecta de inmediato, sin esperar a que el navegador note el corte
+  let kickAt = 0;
+  function kick() {
+    if (!N.role || !N.code || N.leaving) return;
+    const p = N.peer;
+    if (N.role === 'host') { try { if (p && p.disconnected && !p.destroyed) p.reconnect(); } catch (e) { } return; }
+    const dead = !N.conn || !N.conn.open || Date.now() - N.lastMsg > HB * 2;
+    if (!dead || Date.now() - kickAt < 4000) return;
+    kickAt = Date.now(); N.lostAt = N.lostAt || Date.now();
+    if (N.retry) { clearTimeout(N.retry); N.retry = null; }
+    setStatus('reconnecting'); scheduleRetry(N.code, 150, true);
+  }
+  const kicks = () => [600, 3000, 6000].forEach(ms => setTimeout(kick, ms));
+  window.addEventListener('online', kicks);
+  try { if (navigator.connection && navigator.connection.addEventListener) navigator.connection.addEventListener('change', kicks); } catch (e) { }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) kicks(); });
+  // Prueba de conexión: sala (señalización), directa (STUN) y puente (TURN)
+  function iceProbe(servers, relay) {
+    return new Promise(res => {
+      let pc, done = false; const fin = v => { if (done) return; done = true; try { pc.close(); } catch (e) { } res(v); };
+      try {
+        pc = new RTCPeerConnection({ iceServers: servers, iceTransportPolicy: relay ? 'relay' : 'all' });
+        pc.createDataChannel('x'); setTimeout(() => fin(false), 9000);
+        pc.onicecandidate = e => { if (!e.candidate) return fin(false); const c = e.candidate.candidate; if (relay ? / typ relay/.test(c) : / typ srflx/.test(c)) fin(true); };
+        pc.createOffer().then(o => pc.setLocalDescription(o)).catch(() => fin(false));
+      } catch (e) { fin(false); }
+    });
+  }
+  function netTest() {
+    const ice = (peerOpts().config || {}).iceServers || [], isT = x => [].concat(x.urls).some(u => /^turns?:/.test(u));
+    const sig = new Promise(res => { let p; const fin = v => { try { p.destroy(); } catch (e) { } res(v); }; try { p = new Peer(undefined, peerOpts()); p.on('open', () => fin(true)); p.on('error', () => fin(false)); setTimeout(() => fin(false), 9000); } catch (e) { res(false); } });
+    return Promise.all([sig, iceProbe(ice.filter(x => !isT(x)), false), iceProbe(ice.filter(isT), true), OWN.some(isT) ? iceProbe(OWN.filter(isT), true) : null]).then(r => ({ sig: r[0], stun: r[1], relay: r[2], own: r[3] }));
+  }
+
 
   // ---------- interfaz tipo base de datos ----------
   const DB = {
@@ -976,7 +1049,7 @@ details.log div { padding: 2px 0; }
   document.addEventListener('visibilitychange', () => { if (!document.hidden && PR.on) setTimeout(prTick, 400); });
   window.addEventListener('pagehide', () => { try { if (PR.on && PR.conn && PR.conn.open) PR.conn.send({ t: 'bye', id: myId }); } catch (e) { } });
   window.VIRUS_P2P = true;
-  window.VIRUS_NET = { role: () => N.role, hp: () => (N.doc && N.doc.hp) || null, close: () => closeAll(), uid: myId, doc: () => N.doc, status: () => N.status, dbg: () => ({ lostAt: N.lostAt, claiming: N.claiming, nextClaim: N.nextClaim, status: N.status, role: N.role, hasDoc: !!N.doc, rank: successors(N.doc).indexOf(myId), succ: successors(N.doc), hp: N.doc && N.doc.hp, host: N.doc && N.doc.host, connOpen: !!(N.conn && N.conn.open), retry: !!N.retry }) };
+  window.VIRUS_NET = { test: netTest, own: () => OWN.length > 0, ready: ICE_READY, role: () => N.role, hp: () => (N.doc && N.doc.hp) || null, close: () => closeAll(), uid: myId, doc: () => N.doc, status: () => N.status, dbg: () => ({ lostAt: N.lostAt, claiming: N.claiming, nextClaim: N.nextClaim, status: N.status, role: N.role, hasDoc: !!N.doc, rank: successors(N.doc).indexOf(myId), succ: successors(N.doc), hp: N.doc && N.doc.hp, host: N.doc && N.doc.host, connOpen: !!(N.conn && N.conn.open), retry: !!N.retry }) };
   window.VIRUS_SHARE_URL = location.protocol === 'file:' ? '' : location.href.split('#')[0].split('?')[0];
   window.__netState = 'ok';
   window.claude = { use: async n => n === 'db' ? DB : n === 'user' ? { id: async () => myId } : null };
@@ -997,7 +1070,9 @@ const Engine = (function () {
   // Juego base (68 cartas), según el reglamento oficial
   const COUNTS = { organ: 5, virus: 4, med: 4, wildOrgan: 1, wildVirus: 1, wildMed: 4, treat: { swap: 2, steal: 3, spread: 3, glove: 1, error: 1, unimmune: 2 } };
 
-  const clone = o => JSON.parse(JSON.stringify(o));
+  let FAST = false; // en las simulaciones de los bots se modifica una copia ya hecha, sin volver a copiar en cada jugada
+  const deep = o => JSON.parse(JSON.stringify(o));
+  const clone = o => FAST ? o : deep(o);
   function shuffle(a) {
     a = a.slice();
     for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
@@ -1535,6 +1610,7 @@ const Engine = (function () {
 
   // Registro de la última jugada, para que la interfaz la anime (carta grande al centro y luego a su destino)
   function setLast(g, u, c, a) {
+    if (FAST) return;
     g.lastN = (g.lastN || 0) + 1;
     const L = { n: g.lastN, u, how: 'play', card: clone(c) };
     if (c.t === 'o') { L.to = 'seat'; L.pid = u; }
@@ -1542,11 +1618,12 @@ const Engine = (function () {
     else L.to = 'discard';
     g.last = L;
   }
-  function run(g0, u, cardId, a, prot) {
+  function run(g0, u, cardId, a, prot, by) {
     const g = clone(g0);
     const c = takeCard(g, u, cardId);
     setLast(g, u, c, a);
     g.pl = (g.pl || 0) + 1;
+    if (!FAST) { const vs = victims(g, u, c, a); if (g.last) { const tp = g.order.filter(p => p !== u && !mate(g, u, p)), mx = Math.max(0, ...tp.map(p => healthy(g, p))); g.last.vs = vs; if (g.hurt && vs.some(p => g.hurt[u] === p)) g.last.rev = 1; if (vs.length === 1 && mx > 1 && healthy(g, vs[0]) === mx) g.last.lead = 1; } if (vs.length) { g.hurt = g.hurt || {}; vs.forEach(p => { g.hurt[p] = by || u; }); } } // quién le hizo algo a quién por última vez (para los bots vengativos)
     const start = execute(g, u, c, a, prot);
     return proceed(g, u, start);
   }
@@ -1656,7 +1733,7 @@ const Engine = (function () {
     if (!use) { g.log.push(g.players[p].name + ' no usa su Traje de protección'); m.st = 'done'; return spNext(g); }
     const i = g.hands[p].findIndex(c => c.t === 'x' && c.k === 'suit');
     if (i < 0) { m.st = 'done'; return spNext(g); }
-    const probe = clone(g); probe.redirect = { u: probe.sp.u, kind: 'spread', mv: k, by: p, excluded: [p] };
+    const probe = deep(g); probe.redirect = { u: probe.sp.u, kind: 'spread', mv: k, by: p, excluded: [p] };
     if (!spreadRedirCands(probe).length) { g.log.push(g.players[p].name + ' no tiene a dónde rebotar el virus y no gasta su Traje'); m.st = 'done'; return spNext(g); }
     g.discard.push(g.hands[p].splice(i, 1)[0]); draw(g, p); // un traje rebota un solo virus; roba para volver a tener 3 cartas
     g.log.push(g.players[p].name + ' usa un Traje de protección y roba una carta');
@@ -1742,7 +1819,7 @@ const Engine = (function () {
       g.seq++;
       return { g, pending: true };
     }
-    return run(g, R.u, cardId, a2, []);
+    return run(g, R.u, cardId, a2, [], who);
   }
   function noTarget(g0, who) {
     if (g0.redirect && g0.redirect.kind === 'spread') return redirectSpread(g0, who, null, true);
@@ -1762,7 +1839,7 @@ const Engine = (function () {
     const g = clone(g0), out = [];
     for (const id of ids) { const c = takeCard(g, u, id); if (!c) return { err: 'Esa carta no está en tu mano.' }; out.push(c); }
     g.discard.push(...out);
-    g.lastN = (g.lastN || 0) + 1; g.last = { n: g.lastN, u, how: 'disc', to: 'discard', cards: clone(out) };
+    g.lastN = (g.lastN || 0) + 1; if (!FAST) g.last = { n: g.lastN, u, how: 'disc', to: 'discard', cards: clone(out) };
     g.log.push(g.players[u].name + ' descarta ' + out.length + (out.length === 1 ? ' carta' : ' cartas'));
     return ex ? proceed(g, u, null) : finish(g, u);
   }
@@ -1797,7 +1874,7 @@ const Engine = (function () {
   return {
     COLORS, ONAME, TNAME, COUNTS, shuffle, buildDeck, newGame, st, hit, mm, canReceive, healthy, goal, cursed, canWin, hasSuit,
     mate, targetOK, playerOK, check, spreadRedirCands, victims, spreadPlan, spreadOptions, spreadMax, spreadChoices, okSpread, convBlocked, apply, respond, expirePending, redirect, noTarget, redirectCandidates,
-    discardCards, pass, timeoutTurn
+    discardCards, pass, timeoutTurn, fast(v) { FAST = !!v; }
   };
 })();
 
@@ -2673,7 +2750,7 @@ const Bot = (function () {
   const CFG = {
     easy: { noise: 10, rnd: 0.65, threat: 0, danger: 0, floor: 0, risk: false },                    // se equivoca seguido: ideal para aprender o jugar relajado
     normal: { noise: 3, rnd: 0.15, threat: 0.6, danger: 0, floor: 0, risk: false },                // juega bien pero falla de vez en cuando
-    expert: { noise: 0.1, rnd: 0, threat: 1.2, danger: 150, floor: 0.15, block: true, risk: false, look: { K: 5, S: 6 } }, // igual que Difícil, pero vigila al que está a una jugada de ganar y lo frena (si puede ganar él, gana)
+    expert: { noise: 0.1, rnd: 0, threat: 0.6, danger: 0, floor: 0, risk: false, look: { K: 4, S: 4 } }, // solo de respaldo si no puede simular (el Experto anterior era más débil que Difícil)
     hard: { noise: 0.1, rnd: 0, threat: 0.6, danger: 0, floor: 0, risk: false, look: { K: 4, S: 4 } } // a su máximo: calcula quién puede ganar con una carta, bloquea y mira la respuesta del siguiente
   };
 
@@ -2922,6 +2999,7 @@ const Bot = (function () {
       if (k === 'overtime') d += hand.length >= 3 ? 6 : 1;
       if (k === 'second') d += 2;
       if (k === 'apparition') d += 3;
+      d += 3 * taste(g, u, m.c, m.a); // personalidad
       if (best[m.c.i] === undefined || d > best[m.c.i]) best[m.c.i] = d;
       if (!top || d > top.d) top = { d, m };
       cands.push({ hurt: !!(hint && r.g.status === 'playing' && (S(r.g, hint).s < hs0 - 0.5 || k === 'glove')), d, m, dg: (cfg.danger && r.g.status === 'playing') ? dangerSum(r.g, u, dpool, cfg.floor) : 0, blk: !!(p1 && r.g.status === 'playing' && (S(r.g, p1).h < goal - 1 || r.g.hands[p1].length === 0 || m.c.k === 'glove')) }); // el guante también frena: los demás pierden la mano y el turno
@@ -3003,10 +3081,358 @@ const Bot = (function () {
     return best ? best.a : null;
   }
 
-  return { choose, respond, redirect, V, levelOf, CFG, legalMoves, winProb, unseenPool };
+  // ---------- simulación de la partida ----------
+  // El bot reparte al azar las cartas que NO ha visto, juega varios turnos imaginarios con cada opción y se queda con la que más veces lo acerca a ganar.
+  const NF = 34;
+  let W = [1.303, -0.115, -0.324, -0.337, -0.477, 0.16, 0.045, 0.093, 0.061, -0.226, -0.26, 0.03, 0.655, 0.227, 0.057, 0.0, 0.123, -0.022, -0.042, 0.106, 0.119, -0.032, 1.11, 2.857, 0.192, 0.021, 0.019, -0.053, 0.01, -0.004, 0.289, 0.197, 0.131, 0.161]; // pesos aprendidos jugando miles de partidas contra sí mismo (qué tan cerca de ganar está un cuerpo)
+  const setW = w => { W = w; };
+  const NOLOG = { push() { }, slice() { return NOLOG; }, concat() { return NOLOG; } };
+  function copyBase(g) {
+    const pl = {}; g.order.forEach(u => { pl[u] = { name: '' }; });
+    const cs = c => (c.orig ? Object.assign({}, c) : c);
+    const b = {}, h = {};
+    g.order.forEach(u => { b[u] = g.bodies[u].map(sl => ({ o: Object.assign({}, sl.o), m: sl.m.slice() })); h[u] = g.hands[u].slice(); });
+    return {
+      players: pl, opts: g.opts, status: g.status, order: g.order, teams: g.teams, deck: g.deck ? g.deck.slice() : [], discard: g.discard.map(cs), quarantine: (g.quarantine || []).slice(),
+      hands: h, bodies: b, skip: Object.assign({}, g.skip), idle: {}, turn: g.turn, winner: g.winner || null, winTeam: g.winTeam, curse: g.curse ? { card: g.curse.card, at: g.curse.at } : null,
+      extra: g.extra ? Object.assign({}, g.extra) : null, pending: g.pending ? JSON.parse(JSON.stringify(g.pending)) : null, redirect: g.redirect ? JSON.parse(JSON.stringify(g.redirect)) : null,
+      sp: g.sp ? JSON.parse(JSON.stringify(g.sp)) : null, pl: g.pl || 0, ymv2: !!g.ymv2, turns: g.turns || 0, seq: 0, lastN: 0, log: NOLOG, score: {}, hint: g.hint
+    };
+  }
+  function shuf(p) { for (let i = p.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = p[i]; p[i] = p[j]; p[j] = t; } return p; }
+  // Un posible estado real visto por u: las manos ajenas y el mazo se reparten al azar. known: cartas que ya están a la vista (el virus lanzado, el traje que se está usando)
+  function sampleFast(g, u, pool) {
+    const w = copyBase(g), known = {};
+    const cardId = (g.pending && g.pending.cardId) || (g.redirect && g.redirect.cardId) || (g.sp && g.sp.cardId);
+    const owner = (g.pending && g.pending.u) || (g.redirect && g.redirect.u) || (g.sp && g.sp.u);
+    if (cardId !== undefined && cardId !== null && owner && owner !== u) known[owner] = g.hands[owner].filter(c => c.i === cardId);
+    const kid = {}; Object.keys(known).forEach(q => known[q].forEach(c => { kid[c.i] = 1; }));
+    const p = shuf(pool.filter(c => !kid[c.i]));
+    w.order.forEach(q => { if (q === u) return; const k = known[q] || []; w.hands[q] = k.concat(p.splice(0, w.hands[q].length - k.length)); });
+    if (g.pending) g.pending.holders.forEach(q => { // a quien se le pregunta tiene un traje: también es información pública
+      if (q === u || w.hands[q].some(c => c.k === 'suit')) return;
+      const i = p.findIndex(c => c.k === 'suit'); if (i < 0) return;
+      const j = w.hands[q].findIndex(c => !kid[c.i]); if (j < 0) return;
+      const t = w.hands[q][j]; w.hands[q][j] = p[i]; p[i] = t;
+    });
+    w.deck = p;
+    return w;
+  }
+
+  let K = [14,2,4,1.5,0.6,9,12,2,3,0,1,2,5,0.25,2,0.3,0,0,0,10,2,7,5,0,0,3,13,2,0.6,4,0.4,12,9,8,5,3,6,5,7,3,6,1,9,5,2.5,5,6,0.5,3.2,3.2,4,4,4,2.4,2.4,2.4,1.8,1.8,1,1,2.4,2.4,2.4,2.4,6,4]; // afinados por evolución: miles de partidas de una variante contra otra
+  const setK = k => { K = k; };
+  // Jugada rápida para los turnos imaginarios: puntúa cada carta sin probarla
+  function policy(g, u, noise) {
+    const hand = g.hands[u], ex = g.extra && g.extra.u === u ? g.extra : null;
+    if (!hand.length) return null;
+    const order = g.order, n = order.length, goal = E.goal(g), iu = order.indexOf(u), body = g.bodies[u];
+    const H = {}; order.forEach(p => { H[p] = E.healthy(g, p); });
+    const my = H[u], cur = E.cursed(g, u);
+    const thr = {}; // qué tanto conviene perjudicar a cada rival
+    order.forEach((p, k) => {
+      if (p === u) return;
+      if (E.mate(g, u, p)) { thr[p] = -1; return; }
+      const def = goal - H[p], dist = (k - iu + n) % n;
+      thr[p] = (def <= 1 ? K[0] - K[1] * dist : def === 2 ? K[2] : K[3]) * (E.cursed(g, p) ? K[4] : 1);
+    });
+    const win = d => (my + d >= goal && !cur ? 500 : 0);
+    let bs = -1e9, bc = null, ba = null;
+    const cons = (s, c, a) => { s += Math.random() * noise; if (s > bs) { bs = s; bc = c; ba = a; } };
+    for (const c of hand) {
+      if (ex && ex.only && ex.only.indexOf(c.i) < 0) continue;
+      if (c.t === 'o') {
+        if (c.c === 'mutant') { body.forEach((sl, i) => { const s = E.st(sl); if (s === 'infected') cons(K[5] + win(1), c, { idx: i }); }); continue; }
+        if (E.canReceive(body, c, -1)) cons(K[6] + K[7] * my + (c.c === 'bionic' ? K[8] : 0) + (c.c === 'wild' ? K[9] : 0) + win(1), c, {});
+        continue;
+      }
+      if (c.t === 'v' || c.t === 'm' || c.k === 'failed') {
+        const fl = c.k === 'failed';
+        if (c.t !== 'm') for (const p of order) {
+          if (p === u || thr[p] < 0) continue;
+          g.bodies[p].forEach((sl, i) => {
+            const s = E.st(sl); if (s === 'immune' || (fl && s === 'free') || (!fl && !E.hit(c.c, sl.o.c))) return;
+            const a = fl ? { pid: p, idx: i, as: 'v' } : { pid: p, idx: i };
+            if (E.check(g, u, c, a, false)) return;
+            cons((s === 'free' ? thr[p] * K[10] + K[11] : s === 'infected' ? K[12] + thr[p] * K[13] : K[14] + thr[p] * K[15]) - (c.c === 'wild' ? K[16] : 0) - (c.ev && s !== 'vacc' ? K[17] : 0) - (fl ? K[18] : 0), c, a);
+          });
+        }
+        if (c.t !== 'v') for (const p of order) {
+          if (p !== u && !cur && !(thr[p] < 0)) continue;
+          g.bodies[p].forEach((sl, i) => {
+            const s = E.st(sl); if (s === 'immune' || (fl && s === 'free')) return;
+            const a = fl ? { pid: p, idx: i, as: 'm' } : { pid: p, idx: i };
+            if (E.check(g, u, c, a, false)) return;
+            const base = (s === 'infected' ? K[19] + K[20] * H[p] : s === 'vacc' ? K[21] : K[22]) - (c.c === 'wild' ? K[23] : 0) - (c.ex && s !== 'infected' ? K[24] : 0);
+            if (p === u) cons(base + (s === 'infected' ? win(1) : 0), c, a);
+            else if (thr[p] < 0) cons(base * 0.8 + (s === 'infected' && H[p] + 1 >= goal ? 500 : 0) + (cur ? -5 : 0), c, a);
+            else cons((my >= goal ? 400 : my >= goal - 1 ? 14 : 6) - base * 0.6, c, a);
+          });
+        }
+        continue;
+      }
+      switch (c.k) {
+        case 'steal': case 'thief':
+          for (const p of order) { if (p === u || thr[p] < 0) continue;
+            g.bodies[p].forEach((sl, i) => { if (E.check(g, u, c, { pid: p, idx: i }, false)) return; const s = E.st(sl);
+              cons(s === 'infected' ? K[25] : K[26] + K[27] * my + thr[p] * K[28] + (s === 'vacc' ? 3 : s === 'immune' ? 8 : 0) + win(1), c, { pid: p, idx: i }); }); }
+          break;
+        case 'unimmune':
+          for (const p of order) { if (p === u || thr[p] < 0) continue; g.bodies[p].forEach((sl, i) => { const s = E.st(sl); if (s === 'immune') cons(K[29] + thr[p] * K[30], c, { pid: p, idx: i }); else if (s === 'vacc') cons(1 + thr[p] * 0.1, c, { pid: p, idx: i }); }); }
+          break;
+        case 'swap':
+          body.forEach((m, mi) => { if (E.st(m) !== 'infected') return; for (const p of order) { if (p === u || thr[p] < 0) continue;
+            g.bodies[p].forEach((sl, i) => { const s = E.st(sl); if (s === 'infected' || E.check(g, u, c, { myIdx: mi, pid: p, idx: i }, false)) return; cons(K[31] + my * 2 + thr[p] + win(1), c, { myIdx: mi, pid: p, idx: i }); }); } });
+          break;
+        case 'quarantine': body.forEach((sl, i) => { if (E.st(sl) === 'infected') cons(K[32] + 2 * my + win(1), c, { pid: u, idx: i }); }); break;
+        case 'spread': if (body.some(sl => E.st(sl) === 'infected')) { const mx = E.spreadMax(g, u); if (mx) cons(K[33] + K[34] * mx + win(mx), c, {}); } break;
+        case 'glove': { let t = 0; for (const p of order) if (p !== u && thr[p] >= 8) t++; cons(K[35] + K[36] * t, c, {}); break; }
+        case 'error': for (const p of order) { if (p === u || thr[p] < 0) continue; const d = H[p] - my; if (d > 0) cons(K[37] + K[38] * d + (H[p] >= goal && !cur ? 500 : 0), c, { pid: p }); } break;
+        case 'bodies': if (!g.teams) [1, -1].forEach(dir => { const q = order[(iu - dir + n) % n]; const d = H[q] - my; if (d > 0) cons(K[39] + K[40] * d, c, { dir }); }); break;
+        case 'trick': for (const p of order) if (p !== u && thr[p] > 0) cons(thr[p] - K[41], c, { pid: p }); break;
+        case 'overtime': if (!ex && hand.length >= 2) cons(hand.length >= 3 ? K[42] : 2, c, {}); break;
+        case 'second': if (!ex) for (const p of order) if (p !== u && thr[p] > 0) cons(K[43] + thr[p] * 0.1, c, { pid: p }); break;
+        case 'apparition': if (!ex && g.discard.length) { const t = g.discard[g.discard.length - 1]; if (t.t === 'o' && E.canReceive(body, t, -1) && t.c !== 'mutant') cons(12 + win(1), c, {}); } break;
+        case 'alien': { // le quita un órgano sano al que va ganando
+          let w = null; for (const p of order) if (p !== u && thr[p] >= 8 && (!w || thr[p] > thr[w])) w = p;
+          if (w) for (const q of order) { if (q === u || q === w) continue; g.bodies[w].forEach((x, i) => { if (E.st(x) === 'infected') return; g.bodies[q].forEach((y, j) => { if (E.st(y) === 'infected' && !E.check(g, u, c, { p1: w, i1: i, p2: q, i2: j }, false)) cons(thr[w] * 0.8, c, { p1: w, i1: i, p2: q, i2: j }); }); }); }
+          break;
+        }
+      }
+    }
+    return bc && bs > K[44] ? { c: bc, a: ba, s: bs } : null;
+  }
+  function junk(g, u) { // qué descartar en un turno imaginario
+    const body = g.bodies[u], keep = [];
+    const v = g.hands[u].map(c => {
+      const has = body.some(sl => sl.o.c === c.c || sl.o.c === 'wild');
+      const k = c.t === 'o' ? (c.c === 'mutant' || !E.canReceive(body, c, -1) ? K[47] : c.c === 'wild' || c.c === 'bionic' ? K[64] : K[46])
+        : c.t === 'v' ? (c.c === 'wild' ? K[48] : c.ev ? K[57] : K[56]) : c.t === 'm' ? (c.c === 'wild' ? K[49] : c.ex ? K[59] : has ? K[58] : 0.4)
+        : c.k === 'suit' ? K[45] : c.k === 'steal' ? K[50] : c.k === 'thief' ? K[51] : c.k === 'error' ? K[52] : c.k === 'swap' ? K[53] : c.k === 'spread' ? K[54] : c.k === 'glove' ? K[55] : c.k === 'quarantine' ? K[60] : c.k === 'unimmune' ? K[61] : c.k === 'failed' ? K[62] : K[63];
+      return { c, k };
+    }).sort((a, b) => b.k - a.k);
+    v.forEach(x => { if (x.k >= K[65] && keep.length < 2) keep.push(x.c.i); });
+    const ids = v.filter(x => keep.indexOf(x.c.i) < 0).map(x => x.c.i);
+    return ids.length ? ids : [v[v.length - 1].c.i];
+  }
+  // Avanza la partida imaginaria un paso (modifica g). Solo con el motor en modo rápido.
+  function stepAuto(g, noise) {
+    if (g.pending) {
+      const p = g.pending.holders.find(h => g.pending.decided[h] === undefined);
+      return E.respond(g, p, true);
+    }
+    if (g.redirect) {
+      const who = g.redirect.by || g.redirect.u, cs = E.redirectCandidates(g);
+      let b = null, bs = -1e9;
+      cs.forEach(a => { const s = (E.mate(g, who, a.pid) || a.pid === who ? -100 : E.healthy(g, a.pid) * 3 + (E.st(g.bodies[a.pid][a.idx] || { m: [] }) === 'free' ? 3 : 0)) + (g.redirect.kind === 'spread' && a.pid === g.redirect.u ? 6 : 0) + Math.random(); if (s > bs) { bs = s; b = a; } });
+      return b && bs > -50 ? E.redirect(g, who, b) : E.noTarget(g, who);
+    }
+    const u = g.order[g.turn], ex = g.extra && g.extra.u === u ? g.extra : null;
+    if (!g.hands[u].length) return E.pass(g, u);
+    const m = policy(g, u, noise === undefined ? 2 : noise);
+    if (m) { const r = E.apply(g, u, m.c.i, m.a, {}); if (!r.err) return r; }
+    if (ex && ex.pass) return E.pass(g, u);
+    const ids = junk(g, u);
+    return E.discardCards(g, u, ex ? ids.slice(0, 1) : ids.slice(0, 3));
+  }
+
+  // Rasgos de cada jugador para estimar quién va ganando
+  function feats(g, p, f) {
+    f = f || new Float64Array(NF); f.fill(0);
+    const body = g.bodies[p], n = g.order.length, goal = E.goal(g), cur = E.cursed(g, p);
+    let h = 0, inf = 0, ev = 0, va = 0, im = 0;
+    body.forEach(sl => { const s = E.st(sl); if (s === 'infected') { inf++; if (sl.m[0].ev) ev++; } else { h++; if (s === 'vacc') va++; else if (s === 'immune') im++; else if (sl.o.c === 'bionic') va += 0.7; } });
+    const def = Math.max(0, Math.min(4, goal - h)), dist = (g.order.indexOf(p) - g.turn + n) % n;
+    f[def] = 1;                       // 0..4: cuántos órganos sanos le faltan
+    f[5] = inf; f[6] = ev; f[7] = va; f[8] = im; f[9] = cur ? 1 : 0; f[10] = cur && def <= 1 ? 1 : 0;
+    f[11] = dist === 0 ? 1 : 0; f[12] = def === 1 ? 1 - dist / n : 0; f[13] = def === 2 ? 1 - dist / n : 0;
+    f[14] = def === 1 && inf ? 1 : 0; f[15] = g.skip && g.skip[p] ? 1 : 0;
+    let organ = 0, vir = 0, cure = 0, suit = 0, atk = 0, med = 0, fin = 0;
+    for (const c of g.hands[p]) {
+      if (c.t === 'o') { if (c.c !== 'mutant' && E.canReceive(body, c, -1)) { organ++; } }
+      else if (c.t === 'v') vir++;
+      else if (c.t === 'm') { let cu = false; body.forEach((sl, i) => { if (E.st(sl) === 'infected' && !E.check(g, p, c, { pid: p, idx: i }, false)) cu = true; }); if (cu) cure++; else med++; }
+      else if (c.k === 'suit') suit++;
+      else if (c.k === 'quarantine') { if (inf) cure++; }
+      else if (c.k === 'steal' || c.k === 'thief' || c.k === 'error' || c.k === 'swap' || c.k === 'spread') atk++;
+    }
+    if (def === 1 && !cur && (organ || cure)) fin = 1;
+    f[16] = Math.min(organ, 2); f[17] = vir; f[18] = cure ? 1 : 0; f[19] = suit; f[20] = atk; f[21] = med; f[22] = fin; f[23] = fin && dist === 0 ? 1 : 0;
+    // cartas de la mano que ya sirven contra los demás y qué tan expuesto está este cuerpo
+    let safe = 0, wl = 0, sameV = 0, sp = 0, gl = 0, st = 0;
+    body.forEach(sl => { const s = E.st(sl); if (s === 'immune' || sl.o.c === 'bionic') safe++; if (sl.o.c === 'wild') wl++; });
+    for (const c of g.hands[p]) { if (c.t === 'v' && (c.c === 'wild' || c.ev)) sameV++; else if (c.k === 'spread' && inf) sp++; else if (c.k === 'glove') gl++; else if (c.k === 'steal' || c.k === 'thief') st++; }
+    f[24] = def <= 2 ? safe : 0; f[25] = def === 1 ? va + im : 0; f[26] = wl; f[27] = sameV; f[28] = sp; f[29] = gl; f[30] = st && def === 1 && !cur ? 1 : 0; f[31] = st && def === 1 && !cur && dist === 0 ? 1 : 0; f[32] = def === 1 && !cur && organ + cure > 1 ? 1 : 0; f[33] = def === 2 && organ + cure ? 1 : 0;
+    return f;
+  }
+  const FB = new Float64Array(64);
+  // Probabilidad estimada de que gane cada jugador (o cada equipo): { jugador: 0..1 }
+  function chance(g) {
+    const out = {};
+    if (g.status === 'ended') { g.order.forEach(p => { out[p] = (g.winTeam ? g.winTeam.indexOf(p) >= 0 : g.winner === p) ? 1 : 0; }); return out; }
+    let t = 0;
+    g.order.forEach(p => { feats(g, p, FB); let s = 0; for (let k = 0; k < NF; k++) s += W[k] * FB[k]; out[p] = Math.exp(s); t += out[p]; });
+    g.order.forEach(p => { out[p] /= t; });
+    if (g.teams) { const T = {}; g.order.forEach(p => { T[g.teams[p]] = (T[g.teams[p]] || 0) + out[p]; }); g.order.forEach(p => { out[p] = T[g.teams[p]]; }); }
+    return out;
+  }
+  // ---------- personalidades ----------
+  // Un gusto personal que inclina la decisión cuando dos jugadas valen parecido (0 a 1); no hace que el bot juegue mal a propósito.
+  const ATTACK = ['steal', 'thief', 'swap', 'error', 'unimmune', 'alien', 'bodies', 'glove', 'second', 'spread', 'failed'];
+  function taste(g, u, c, a) {
+    const per = g.per && g.per[u] !== undefined ? g.per[u] : (g.players && g.players[u] && g.players[u].per);
+    if (!per || !c) return 0;
+    const t = a && a.pid && a.pid !== u && !E.mate(g, u, a.pid) && c.t !== 'm' ? a.pid : null;
+    if (per === 'vengativo') return t && g.hurt && g.hurt[u] === t ? 1 : 0;
+    if (per === 'justiciero') { if (!t) return 0; const top = Math.max(...g.order.filter(p => p !== u && !E.mate(g, u, p)).map(p => E.healthy(g, p))); return top > 0 && E.healthy(g, t) === top ? 1 : 0; }
+    if (per === 'tramposo') return c.t === 'x' && ATTACK.indexOf(c.k) >= 0 ? 1 : 0;
+    if (per === 'precavido') return c.t === 'm' || c.k === 'quarantine' ? 1 : (c.t === 'o' ? 0.5 : 0);
+    return 0;
+  }
+  // Para la repetición: probabilidad de ganar de cada jugador en una posición con todas las cartas a la vista (el mazo sí se baraja)
+  function odds(g, sims) {
+    const tot = {}; g.order.forEach(p => { tot[p] = 0; });
+    if (g.status === 'ended') return chance(g);
+    E.fast(true);
+    try {
+      for (let k = 0; k < sims; k++) {
+        const w = copyBase(g); shuf(w.deck); const stop = (w.turns || 0) + 4 * g.order.length; let guard = 0;
+        while (w.status === 'playing' && (w.turns < stop || w.pending || w.redirect || w.extra) && guard++ < 400) { if (stepAuto(w, 2).err) break; }
+        const c = chance(w); g.order.forEach(p => { tot[p] += c[p]; });
+      }
+    } finally { E.fast(false); }
+    g.order.forEach(p => { tot[p] /= sims; });
+    return tot;
+  }
+  // Opciones que tiene u en este momento (jugar, descartar, usar el traje, elegir destino...)
+  function optionsOf(g, u) {
+    const out = [];
+    if (g.pending) return [{ mv: true, f: w => E.respond(w, u, true) }, { mv: false, f: w => E.respond(w, u, false) }];
+    if (g.redirect) { E.redirectCandidates(g).forEach(a => out.push({ mv: a, f: w => E.redirect(w, u, a) })); out.push({ mv: null, f: w => E.noTarget(w, u) }); return out; }
+    const ex = g.extra && g.extra.u === u ? g.extra : null, seen = {};
+    legalMoves(g, u).forEach(m => { // dos cartas iguales sobre el mismo blanco son la misma opción
+      const k = [m.c.t, m.c.c, m.c.k, m.c.ev, m.c.ex, JSON.stringify(m.a)].join('|'); if (seen[k]) return; seen[k] = 1;
+      out.push({ mv: { type: 'play', cardId: m.c.i, a: m.a }, c: m.c, a: m.a, f: w => E.apply(w, u, m.c.i, m.a, {}) });
+    });
+    if (ex && ex.pass) out.push({ mv: { type: 'pass' }, f: w => E.pass(w, u) });
+    if (!ex || !ex.nodisc) {
+      const ids = g.hands[u].map(c => c.i), n = ids.length;
+      for (let b = 1; b < (1 << n); b++) { const x = ids.filter((_, i) => b >> i & 1); if (x.length > 3 || (ex && x.length !== 1)) continue; out.push({ mv: { type: 'discard', ids: x }, f: w => E.discardCards(w, u, x) }); }
+    }
+    return out;
+  }
+  // Piensa: simula cada opción y va descartando las peores hasta quedarse con una. ms: tiempo máximo; sims: número máximo de partidas imaginarias.
+  function think(g, u, o) {
+    o = o || {};
+    const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now()), t0 = now(), ms = o.ms || 700, max = o.sims || 800, depth = (o.rounds || 1.5) * g.order.length;
+    let opts = optionsOf(g, u);
+    if (!opts.length) return null;
+    const hint = activeHint(g, u);
+    if (hint && !g.pending && !g.redirect) { // sugerencia de los humanos: si puede ganar, gana; si no, elige entre las jugadas que de verdad perjudican a esa persona
+      const s0 = S(g, hint).s, res = opts.map(x => (x.c ? E.apply(g, u, x.c.i, x.a, { noSuit: true }) : { err: 1 }));
+      const wins = opts.filter((x, i) => !res[i].err && res[i].g.status === 'ended' && (res[i].g.winTeam ? res[i].g.winTeam.indexOf(u) >= 0 : res[i].g.winner === u));
+      if (wins.length) return { mv: wins[0].mv, p: 1, n: 0 };
+      const hs = opts.filter((x, i) => !res[i].err && res[i].g.status === 'playing' && (x.c.k === 'glove' || S(res[i].g, hint).s < s0 - 0.5));
+      if (hs.length) opts = hs;
+    }
+    if (opts.length === 1) return { mv: opts[0].mv, p: null, n: 0 };
+    const pool = unseenPool(g, u);
+    opts.forEach(x => { x.s = 0; x.n = 0; x.tb = x.c ? 0.03 * taste(g, u, x.c, x.a) : 0; });
+    let total = 0;
+    E.fast(true);
+    try {
+      const run = (x, w) => {
+        const r = x.f(w); if (r.err) { x.bad = 1; return; }
+        const g2 = r.g, stop = (g2.turns || 0) + depth; let guard = 0;
+        while (g2.status === 'playing' && (g2.turns < stop || g2.pending || g2.redirect || g2.extra) && guard++ < 400) { const q = stepAuto(g2, 2); if (q.err) break; }
+        const c = chance(g2); let v = c[u];
+        if (hint) v += 0.35 * (1 - c[hint]) - 0.35; // sugerencia de los humanos: frenar a esa persona también cuenta
+        v += x.tb;
+        x.s += v; x.n++; total++;
+      };
+      // Rondas eliminatorias: todas las opciones se prueban con las MISMAS manos imaginadas, para que la comparación sea pareja
+      let live = opts; const R = Math.ceil(Math.log2(opts.length)) + 1;
+      for (let r = 0; r < R && live.length > 1; r++) {
+        const share = max * (r + 1) / (R * (R + 1) / 2), per = Math.max(4, Math.floor(share / live.length)), until = t0 + ms * (r + 1) / R;
+        for (let k = 0; k < per; k++) {
+          const base = sampleFast(g, u, pool);
+          for (const x of live) if (!x.bad) run(x, copyBase(base));
+          if (k >= 2 && now() > until) break;
+        }
+        live = live.filter(x => !x.bad).sort((a, b) => b.s / b.n - a.s / a.n);
+        if (r < R - 1) live = live.slice(0, Math.max(2, Math.ceil(live.length / 2)));
+      }
+      if (!live.length) return null;
+      return { mv: live[0].mv, p: live[0].s / live[0].n, n: total, ms: now() - t0 };
+    } finally { E.fast(false); }
+  }
+
+  return { choose, respond, redirect, V, levelOf, CFG, legalMoves, winProb, unseenPool, think, setK, getK: () => K, odds, taste, policy, feats, chance, sampleFast, stepAuto, setW, NF };
 })();
 if (typeof module !== 'undefined') module.exports = Bot;
 
+/* Efectos de sonido hechos con el sintetizador del navegador (sin archivos de audio). */
+const Sfx = (function () {
+  let ctx = null, out = null, cfg = { enabled: () => true, volume: () => 0.7, duck: () => false }, nz = null;
+  function ac() {
+    if (typeof window === 'undefined') return null;
+    const A = window.AudioContext || window.webkitAudioContext; if (!A) return null;
+    if (!ctx) { ctx = new A(); out = ctx.createGain(); const c = ctx.createDynamicsCompressor(); out.connect(c); c.connect(ctx.destination); }
+    if (ctx.state === 'suspended') ctx.resume();
+    return ctx;
+  }
+  const env = (t, a, d, v) => { const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); g.connect(out); return g; };
+  // tono: tipo, frecuencia inicial y final, inicio, duración, volumen
+  function T(type, f0, f1, at, d, v) { const t = ctx.currentTime + at, o = ctx.createOscillator(); o.type = type; o.frequency.setValueAtTime(f0, t); if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + d); o.connect(env(t, .012, d, v)); o.start(t); o.stop(t + d + .1); }
+  // ruido filtrado: tipo de filtro, frecuencia inicial y final
+  function N(ft, f0, f1, at, d, v, q) {
+    const t = ctx.currentTime + at; if (!nz) { nz = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const b = nz.getChannelData(0); for (let i = 0; i < b.length; i++) b[i] = Math.random() * 2 - 1; }
+    const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(); s.buffer = nz; s.loop = true; f.type = ft; f.Q.value = q || 1; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + d);
+    s.connect(f); f.connect(env(t, .01, d, v)); s.start(t); s.stop(t + d + .1);
+  }
+  const notes = (type, fs, step, d, v) => fs.forEach((f, i) => T(type, f, f, i * step, d, v));
+  const S = {
+    card() { N('highpass', 1800, 5200, 0, .12, .16); },
+    discard() { N('bandpass', 2600, 1200, 0, .14, .2); N('bandpass', 2300, 1000, .08, .12, .14); },
+    organ() { T('sine', 180, 92, 0, .16, .4); T('sine', 150, 80, .19, .2, .34); },
+    virus() { T('sawtooth', 130, 420, 0, .12, .1); T('sawtooth', 420, 95, .12, .3, .13); N('bandpass', 700, 260, .08, .3, .24, 5); },
+    destroy() { N('lowpass', 3200, 160, 0, .5, .5); T('square', 170, 42, 0, .4, .16); notes('triangle', [1250, 930, 660], .06, .09, .1); },
+    med() { notes('sine', [523, 659, 784], .08, .22, .2); },
+    vacc() { T('square', 260, 260, 0, .04, .07); T('sine', 660, 990, .07, .26, .2); },
+    immune() { notes('triangle', [523, 784, 1047, 1568], .075, .36, .16); },
+    steal() { N('bandpass', 400, 3400, 0, .28, .3, 3); T('triangle', 300, 920, .05, .2, .15); T('triangle', 920, 520, .28, .14, .13); },
+    swap() { N('bandpass', 500, 2400, 0, .22, .24, 2); N('bandpass', 2400, 500, .22, .24, .24, 2); },
+    spread() { for (let i = 0; i < 5; i++) T('sine', 260 + i * 90, 560 + i * 120, i * .085, .1, .18); N('lowpass', 900, 250, .1, .5, .22); },
+    glove() { N('bandpass', 1500, 700, 0, .06, .65, 1.5); T('sine', 210, 70, 0, .1, .3); N('highpass', 2200, 900, .2, .32, .1); },
+    bodies() { for (let i = 0; i < 3; i++) N('bandpass', 400, 2200, i * .17, .22, .22, 2); },
+    trick() { T('sine', 700, 330, 0, .32, .13); T('sine', 330, 760, .3, .3, .13); T('sine', 740, 220, .6, .45, .11); },
+    second() { notes('triangle', [440, 554, 440], .1, .12, .15); },
+    overtime() { for (let i = 0; i < 4; i++) T('square', i % 2 ? 1050 : 1350, i % 2 ? 1050 : 1350, i * .13, .03, .07); },
+    quar() { N('lowpass', 500, 160, 0, .28, .5); T('sine', 120, 60, .02, .2, .35); T('square', 720, 720, .3, .05, .05); },
+    apparition() { T('sine', 300, 900, 0, .7, .12); T('sine', 304, 920, .04, .7, .1); },
+    alien() { for (let i = 0; i < 5; i++) T('sine', 500, 1100, i * .1, .09, .13); },
+    failed() { T('sawtooth', 300, 110, 0, .3, .11); N('lowpass', 2600, 300, .2, .4, .34); },
+    unimmune() { notes('triangle', [2100, 1650, 1980, 1240], .045, .13, .14); N('highpass', 3200, 1500, 0, .34, .26); },
+    suit() { T('triangle', 210, 640, 0, .13, .24); T('sine', 640, 300, .13, .28, .2); },
+    win() { notes('triangle', [523, 659, 784, 1047, 784, 1047], .13, .3, .2); T('sine', 262, 262, .5, .7, .16); },
+    lose() { notes('triangle', [392, 370, 349, 262], .2, .32, .16); }
+  };
+  const BYK = { steal: 'steal', thief: 'steal', swap: 'swap', error: 'swap', spread: 'spread', glove: 'glove', bodies: 'bodies', trick: 'trick', second: 'second', overtime: 'overtime', quarantine: 'quar', apparition: 'apparition', alien: 'alien', unimmune: 'unimmune' };
+  return {
+    config(c) { Object.assign(cfg, c); },
+    unlock() { try { ac(); } catch (e) { } },
+    play(n) { try { if (!S[n] || !cfg.enabled() || (typeof document !== 'undefined' && document.hidden) || !ac()) return; out.gain.value = cfg.volume() * (cfg.duck() ? .35 : 1); S[n](); } catch (e) { } },
+    forPlay(L) {
+      if (!L) return '';
+      if (L.how === 'disc') return 'discard';
+      const c = L.card; if (!c) return '';
+      const e = { infect: 'virus', destroy: 'destroy', cure: 'med', vaccinate: 'vacc', immunize: 'immune' }[L.ev]; if (e) return e;
+      if (c.t === 'x' && BYK[c.k]) return BYK[c.k];
+      if (L.ev === 'unvaccinate') return 'unimmune';
+      return c.t === 'o' ? 'organ' : c.k === 'failed' ? 'failed' : 'card';
+    },
+    names: Object.keys(S)
+  };
+})();
 </script>
 <script>
 (function () {
@@ -3108,6 +3534,7 @@ if (typeof module !== 'undefined') module.exports = Bot;
     const invited = /^[A-Z]{4}$/.test(hash) ? hash : '';
     const last = store.get('virus.room');
     if (invited) { ui.code = invited; ui.invite = invited; }
+    if (window.VIRUS_NET && VIRUS_NET.ready) await Promise.race([VIRUS_NET.ready, new Promise(r => setTimeout(r, 1800))]);
     presStart();
     if (db && ui.name && (invited || last)) { await join(invited || last, !invited); }
     render();
@@ -3347,7 +3774,8 @@ if (typeof module !== 'undefined') module.exports = Bot;
     const used = ids.map(u => g.players[u].name);
     const nm = 'Bot ' + (BOT_NAMES.find(n => used.indexOf('Bot ' + n) < 0) || ('X' + ids.length));
     const id = 'bot_' + Math.random().toString(36).slice(2, 8);
-    const p = {}; p[id] = { name: nm, bot: true, av: unusedAvatar(g.players) };
+    const usedP = ids.map(u => g.players[u].per), freeP = PERK.filter(k => usedP.indexOf(k) < 0), pk = freeP.length ? freeP : PERK;
+    const p = {}; p[id] = { name: nm, bot: true, av: unusedAvatar(g.players), per: pk[Math.floor(Math.random() * pk.length)] };
     busy = true;
     updatePlayers(p).then(() => { busy = false; render(); });
   }
@@ -3369,7 +3797,7 @@ if (typeof module !== 'undefined') module.exports = Bot;
     return '<div class="card-box"><h3>Tiempo por turno</h3>' + seg('turnsecs', cur, [[20, '20 s'], [30, '30 s'], [45, '45 s'], [60, '60 s'], [0, 'Sin límite']], host) +
       '<p class="note" style="margin:8px 0 0">' + (cur === 0 ? 'Sin límite: la partida espera a cada jugador. Quien salga o se ausente sí pasa rápido.' : 'Si alguien no juega a tiempo, se descartan sus cartas y pasa el turno.') + (host ? '' : ' Lo elige el anfitrión.') + '</p></div>';
   }
-  const LVL_TXT = { easy: 'Los bots se equivocan seguido: ideal para aprender o jugar relajado.', normal: 'Los bots juegan bien, pero fallan de vez en cuando.', hard: 'Los bots juegan a su máximo: calculan la respuesta del siguiente jugador y frenan al que va ganando.', expert: 'Como Difícil, pero los bots vigilan al jugador que está a una jugada de ganar y hacen todo por frenarlo. Si ellos pueden ganar, ganan.' };
+  const LVL_TXT = { easy: 'Los bots se equivocan seguido: ideal para aprender o jugar relajado.', normal: 'Los bots juegan bien, pero fallan de vez en cuando.', hard: 'Los bots calculan la respuesta del siguiente jugador y, en la mitad de sus jugadas, además imaginan cómo seguiría la partida.', expert: 'Antes de cada jugada, los bots imaginan cientos de continuaciones de la partida y eligen la que más los acerca a ganar. No ven las cartas de nadie.' };
   function botsBox() {
     const host = g.host === me, cur = (g.opts && g.opts.botLvl) || 'normal';
     if (!host && !Object.keys(g.players).some(u => g.players[u].bot)) return '';
@@ -3517,16 +3945,65 @@ if (typeof module !== 'undefined') module.exports = Bot;
   }
   const taskKey = t => g.seq + ':' + t.k + ':' + (t.p || t.u || '');
 
+  // ---------- el bot piensa en segundo plano (así la pantalla no se traba) ----------
+  let thW = null, thN = 0, thinking = false; const thWait = {};
+  function thWorker() {
+    if (thW !== null) return thW;
+    try {
+      const src = [].slice.call(document.scripts).map(s => s.textContent).find(t => t.indexOf('const Engine = (function') >= 0);
+      if (!src || typeof Worker === 'undefined') { thW = false; return thW; }
+      const code = src + '\nonmessage = e => { const m = e.data; let r = null; try { r = m.cmd === "odds" ? m.gs.map(x => Bot.odds(x, m.sims)) : Bot.think(m.g, m.u, m.o); } catch (err) { r = null; } postMessage({ id: m.id, r }); };';
+      thW = new Worker(URL.createObjectURL(new Blob([code], { type: 'text/javascript' })));
+      thW.onmessage = e => { const f = thWait[e.data.id]; if (f) { delete thWait[e.data.id]; f(e.data.r); } };
+      thW.onerror = () => { thW = false; Object.keys(thWait).forEach(k => { const f = thWait[k]; delete thWait[k]; f(null); }); };
+    } catch (e) { thW = false; }
+    return thW;
+  }
+  function thAsk(msg, ms) {
+    return new Promise(res => {
+      const w = thWorker(); if (!w) return res(null);
+      const id = ++thN, to = setTimeout(() => { delete thWait[id]; res(null); }, ms);
+      thWait[id] = r => { clearTimeout(to); res(r); };
+      try { w.postMessage(Object.assign({ id }, msg)); } catch (e) { delete thWait[id]; clearTimeout(to); res(null); }
+    });
+  }
+  // Solo lo necesario para pensar (sin fotos ni historial)
+  function slimG(x) {
+    const pl = {}; x.order.forEach(u => { const p = x.players[u] || {}; pl[u] = { name: p.name || '', bot: !!p.bot, lvl: p.lvl, per: p.per }; });
+    return Object.assign({}, x, { players: pl, log: [], last: null, react: null, score: {} });
+  }
+  const SIMLV = { hard: { sims: 400, ms: 800, rounds: 1.5, p: .5 }, // la mitad de sus jugadas las simula
+     expert: { sims: 800, ms: 1200, rounds: 1.5 } }; // más simulaciones que esto no lo hacen jugar mejor (medido en torneos)
+  async function simMove(u) {
+    const o = SIMLV[BotAI.levelOf(g, u)]; if (!o || Math.random() >= (o.p || 1)) return null;
+    const r = await thAsk({ g: slimG(g), u, o }, 6000);
+    return r && r.mv !== undefined ? r : null;
+  }
   // Calcula y escribe la jugada de un bot (la usa el anfitrión y, si éste se fue, cualquier otro humano)
   async function runBotTask(t2) {
-    let r;
+    if (thinking) return false;
+    const seq0 = g.seq, code0 = g.code, who = t2.k === 'respond' ? t2.p : t2.k === 'redirect' ? redirChooser() : t2.u;
+    let r, sim = null;
+    thinking = true;
+    try { sim = await simMove(who); } catch (e) { }
+    thinking = false;
+    if (!g || busy || g.code !== code0 || g.seq !== seq0 || g.status !== 'playing') { scheduleBot(); return false; } // la partida cambió mientras pensaba
     try {
-      if (t2.k === 'respond') r = E.respond(g, t2.p, BotAI.respond(g, t2.p));
-      else if (t2.k === 'redirect') { const w = redirChooser(), a = BotAI.redirect(g, w); r = a ? E.redirect(g, w, a) : E.noTarget(g, w); }
-      else {
-        const u = t2.u, m = BotAI.choose(g, u);
-        r = m.type === 'play' ? E.apply(g, u, m.cardId, m.a) : m.type === 'pass' ? E.pass(g, u) : E.discardCards(g, u, m.ids);
-        if (r.err) r = g.hands[u].length && !(g.extra && g.extra.nodisc) ? E.discardCards(g, u, [g.hands[u][0].i]) : E.pass(g, u);
+      if (sim) {
+        const m = sim.mv;
+        if (t2.k === 'respond') r = E.respond(g, who, !!m);
+        else if (t2.k === 'redirect') r = m ? E.redirect(g, who, m) : E.noTarget(g, who);
+        else r = m.type === 'play' ? E.apply(g, who, m.cardId, m.a) : m.type === 'pass' ? E.pass(g, who) : E.discardCards(g, who, m.ids);
+        if (r.err) r = null;
+      }
+      if (!r) {
+        if (t2.k === 'respond') r = E.respond(g, t2.p, BotAI.respond(g, t2.p));
+        else if (t2.k === 'redirect') { const a = BotAI.redirect(g, who); r = a ? E.redirect(g, who, a) : E.noTarget(g, who); }
+        else {
+          const u = t2.u, m = BotAI.choose(g, u);
+          r = m.type === 'play' ? E.apply(g, u, m.cardId, m.a) : m.type === 'pass' ? E.pass(g, u) : E.discardCards(g, u, m.ids);
+          if (r.err) r = g.hands[u].length && !(g.extra && g.extra.nodisc) ? E.discardCards(g, u, [g.hands[u][0].i]) : E.pass(g, u);
+        }
       }
     } catch (e) {
       if (t2.k === 'respond') r = E.respond(g, t2.p, false);
@@ -3541,6 +4018,46 @@ if (typeof module !== 'undefined') module.exports = Bot;
     return true;
   }
 
+  // ---------- personalidades y frases de los bots ----------
+  const PERS = {
+    vengativo: { e: '😤', n: 'Vengativo', d: 'Se desquita con el último que lo atacó.', hit: ['Me la vas a pagar', 'Te voy a recordar', 'Ya te vi, eh'], atk: ['¡Ya me las cobré!', 'Eso fue por lo de hace rato', 'Te dije que me la pagabas'], win: ['La venganza es dulce'] },
+    justiciero: { e: '⚖️', n: 'Justiciero', d: 'Va contra quien lleva la delantera.', hit: ['¡Pero si yo ni voy ganando!', 'Esto es una injusticia'], atk: ['¡Abajo el líder!', 'Ya ibas a ganar, ¿verdad?', 'Aquí nadie se escapa'], win: ['Se hizo justicia'] },
+    tramposo: { e: '😏', n: 'Tramposo', d: 'Prefiere robar, cambiar y contagiar.', hit: ['Eso sí es trampa', 'Ese truco es mío'], atk: ['Lo tuyo es mío', 'Tú no viste nada', 'Préstamelo tantito'], win: ['Todo legal, lo juro'] },
+    precavido: { e: '🧐', n: 'Precavido', d: 'Cuida su cuerpo antes que atacar.', hit: ['Sabía que esto iba a pasar', 'Por eso me vacuno'], atk: ['Perdón, era necesario', 'No es personal'], win: ['Más vale prevenir'] }
+  };
+  const PERK = Object.keys(PERS), HITG = ['¡Oye!', '¡Auch!', 'No estás viendo?', '¡Le pegan!'];
+  const BOTPHR = PERK.reduce((a, k) => a.concat(PERS[k].hit, PERS[k].atk, PERS[k].win), HITG.slice());
+  const perOf = u => (g && g.players[u] && PERS[g.players[u].per]) || null;
+  function cycleBotPer(u) {
+    if (!g || g.host !== me || g.status !== 'lobby' || !isBot(u) || busy) return;
+    const i = PERK.indexOf(g.players[u].per), p = {}; p[u] = { per: i + 1 >= PERK.length ? '' : PERK[i + 1] };
+    updatePlayers(p);
+  }
+  let talkSeen = null, talkAt = 0;
+  function botTalk() { // solo lo decide el anfitrión; a los demás les llega como una reacción normal
+    if (!g || g.status === 'lobby') { talkSeen = null; return; }
+    const L = g.last, n = (L ? L.n : 0) + (g.status === 'ended' ? .5 : 0);
+    if (talkSeen === null) { talkSeen = n; return; }
+    if (n === talkSeen) return;
+    talkSeen = n;
+    if (g.host !== me || !L) return;
+    let u = null, list = null;
+    if (g.status === 'ended') { if (isBot(g.winner) && perOf(g.winner)) { u = g.winner; list = perOf(u).win; } }
+    else {
+      if (Date.now() - talkAt < 9000 || !L.vs || !L.vs.length) return;
+      const v = L.vs.find(p => isBot(p)), r = Math.random();
+      if (v && r < .38) { u = v; list = (perOf(v) ? perOf(v).hit : []).concat(HITG); }
+      else if (isBot(L.u) && perOf(L.u) && r < .62) {
+        const p = g.players[L.u].per, ok = p === 'vengativo' ? L.rev : p === 'justiciero' ? L.lead : p === 'tramposo' ? L.card.t === 'x' : true;
+        if (ok) { u = L.u; list = perOf(u).atk; }
+      }
+    }
+    if (!u || !list || !list.length) return;
+    talkAt = Date.now();
+    const e = list[Math.floor(Math.random() * list.length)], c0 = g.code;
+    setTimeout(() => { if (g && g.code === c0 && ref && g.host === me) ref.update({ react: { id: u + ':' + Date.now(), u, e } }).catch(() => { }); }, 2300);
+  }
+
   // ---------- animación de la jugada: carta grande al centro y luego a su destino ----------
   let fxSeen = null, fxHold = [], fxBusy = false, fxCur = null;
   const fxOK = () => typeof document.body.animate === 'function';
@@ -3552,11 +4069,114 @@ if (typeof module !== 'undefined') module.exports = Bot;
     if (fxSeen === null) { fxSeen = n; return null; } // al entrar a una partida ya empezada no se anima lo anterior
     if (n === fxSeen) return null;
     fxSeen = n;
-    if (L && typeof Sfx !== 'undefined') { const sn = Sfx.forPlay(L); if (sn) sfxPlay(sn); } // efecto de sonido de la carta jugada (lo oyen todos)
-    if (!L || g.status !== 'playing' || !fxOK() || document.hidden) return null;
+    const quiet = !L || !fxOK() || document.hidden;
+    if (L) sfxPlay(quiet ? Sfx.forPlay(L) : 'card'); // primero suena la carta; su efecto suena cuando llega a la mesa
+    if (quiet) return null;
+    if (!fxBusy) fxPre = fxSnap();
     fxHold = L.to === 'discard' ? (L.how === 'disc' ? L.cards.map(c => c.i) : [L.card.i]) : [];
     return L;
   }
+  // ---------- animaciones por carta: qué se movió de un cuerpo a otro ----------
+  let fxPre = null, fxHid = {}, fxGh = [];
+  const rc = e => { const r = e.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; };
+  function fxSnap() { // posiciones ANTES de redibujar
+    const o = {}, a = {};
+    document.querySelectorAll('.ot[data-oid]').forEach(e => { const art = e.querySelector('.oart'); if (art) o[e.dataset.oid] = { p: e.dataset.p, r: rc(art), h: art.innerHTML }; });
+    document.querySelectorAll('.att[data-cid]').forEach(e => { const t = e.closest('.ot'); a[e.dataset.cid] = { o: t && t.dataset.oid, r: rc(e), h: e.innerHTML }; });
+    return { o, a };
+  }
+  function ghost(x) { const d = document.createElement('div'); d.className = 'gh'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = x.h; Object.assign(d.style, { left: x.r.x + 'px', top: x.r.y + 'px', width: x.r.w + 'px' }); document.body.appendChild(d); fxGh.push(d); return d; }
+  function fxPlan() { // compara con lo de ahora; esconde lo que va a llegar volando y deja una copia donde estaba
+    const pre = fxPre, now = fxSnap(); fxPre = null; fxHid = {};
+    if (!pre || fxReduce()) return null;
+    const pl = { fly: [], gone: [], hop: [], fall: [] };
+    Object.keys(pre.o).forEach(id => {
+      const x = pre.o[id], y = now.o[id];
+      if (y && y.p !== x.p) { fxHid['.ot[data-oid="' + id + '"]'] = 1; pl.fly.push({ id, el: ghost(x), r: x.r }); }
+      else if (!y) pl.gone.push({ el: ghost(x), r: x.r });
+    });
+    Object.keys(pre.a).forEach(id => {
+      const x = pre.a[id], y = now.a[id];
+      if (y && y.o !== x.o) { fxHid['.att[data-cid="' + id + '"]'] = 1; pl.hop.push({ id, el: ghost(x), r: x.r }); }
+      else if (!y && now.o[x.o]) pl.fall.push({ el: ghost(x), r: x.r, p: now.o[x.o].p });
+    });
+    return pl;
+  }
+  const fxAn = (e, k, o) => { try { return e.animate(k, Object.assign({ fill: 'forwards' }, o)).finished.catch(() => { }); } catch (x) { return Promise.resolve(); } };
+  function burst(r, chars, n, spread) { // chispas que salen del centro
+    const ps = [];
+    for (let i = 0; i < n; i++) {
+      const s = document.createElement('span'); s.className = 'pt'; s.textContent = chars[i % chars.length]; s.setAttribute('aria-hidden', 'true');
+      s.style.left = (r.x + r.w / 2 - 9) + 'px'; s.style.top = (r.y + r.h / 2 - 9) + 'px'; document.body.appendChild(s); fxGh.push(s);
+      const a = i / n * 6.283 + Math.random() * .5, d = (spread || 46) * (.7 + Math.random() * .6);
+      ps.push(fxAn(s, [{ opacity: 1, transform: 'scale(.4)' }, { opacity: 1, transform: 'translate(' + Math.cos(a) * d + 'px,' + Math.sin(a) * d + 'px) scale(1.1)', offset: .6 }, { opacity: 0, transform: 'translate(' + Math.cos(a) * d * 1.2 + 'px,' + (Math.sin(a) * d * 1.2 + 14) + 'px) scale(.7)' }], { duration: 720, easing: 'ease-out' }));
+    }
+    return Promise.all(ps);
+  }
+  function shatter(el, r) { // el órgano se rompe en pedazos
+    const cuts = ['polygon(0 0,55% 0,40% 45%,0 60%)', 'polygon(55% 0,100% 0,100% 50%,40% 45%)', 'polygon(0 60%,40% 45%,52% 100%,0 100%)', 'polygon(40% 45%,100% 50%,100% 100%,52% 100%)'];
+    const h = el.innerHTML; el.style.visibility = 'hidden';
+    return Promise.all(cuts.map((c, i) => { const d = ghost({ h, r }); d.style.clipPath = c; const sx = i % 2 ? 1 : -1, sy = i > 1 ? 1 : -1;
+      return fxAn(d, [{ transform: 'none', opacity: 1 }, { transform: 'translate(' + sx * 9 + 'px,' + sy * 6 + 'px) rotate(' + sx * 9 + 'deg)', opacity: 1, offset: .3 }, { transform: 'translate(' + sx * 38 + 'px,' + (70 + sy * 12) + 'px) rotate(' + sx * 60 + 'deg)', opacity: 0 }], { duration: 760, easing: 'cubic-bezier(.3,.1,.7,1)' }); }));
+  }
+  const shake = e => e && e.animate ? fxAn(e, [0, -5, 5, -4, 4, -2, 0].map(x => ({ transform: 'translateX(' + x + 'px)' })), { duration: 420, fill: 'none' }) : null;
+  function flyTo(it, sel, arc, ms, delay) {
+    const t = document.querySelector(sel); if (!t) return fxAn(it.el, [{ opacity: 1 }, { opacity: 0 }], { duration: 200 });
+    const b = rc(t.querySelector('.oart') || t), dx = b.x - it.r.x, dy = b.y - it.r.y, k = b.w / Math.max(1, it.r.w);
+    return fxAn(it.el, [{ transform: 'none' }, { transform: 'translate(' + dx * .5 + 'px,' + (dy * .5 - arc) + 'px) scale(' + (1 + k) / 2 * 1.25 + ')', offset: .5 }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + k + ')' }], { duration: ms, delay: delay || 0, easing: 'cubic-bezier(.45,.05,.4,1)' });
+  }
+  async function fxAct(L, pl) { // lo que hace la carta, cuando ya llegó a la mesa
+    const c = L.card || {}, ps = [], seat = p => document.querySelector('[data-seat="' + p + '"]');
+    const org = L.to === 'organ' ? document.querySelector('.ot[data-p="' + L.pid + '"][data-i="' + L.idx + '"] .oart') : null;
+    pl = pl || { fly: [], gone: [], hop: [], fall: [] };
+    pl.fly.forEach((x, i) => ps.push(flyTo(x, '.ot[data-oid="' + x.id + '"]', 46, 780, i * 70)));
+    pl.hop.forEach((x, i) => ps.push(flyTo(x, '.att[data-cid="' + x.id + '"]', 74, 640, i * 160)));
+    pl.gone.forEach(x => ps.push(c.c === 'mutant' ? fxAn(x.el, [{ transform: 'none', opacity: 1 }, { transform: 'scale(.2) rotate(120deg)', opacity: 0 }], { duration: 480 }) : shatter(x.el, x.r)));
+    if (pl.fall.length) {
+      if (c.k === 'unimmune' || L.ev === 'unvaccinate') { // el escudo se parte en dos y las vacunas caen
+        const r = (pl.fall.find(x => x.p !== L.u) || pl.fall[0]).r, o = { x: r.x - 4, y: r.y - 46, w: 44, h: 44 };
+        ['inset(0 50% 0 0)', 'inset(0 0 0 50%)'].forEach((cp, i) => { const d = ghost({ h: '<span class="bigs">🛡️</span>', r: o }), s = i ? 1 : -1; d.style.clipPath = cp;
+          ps.push(fxAn(d, [{ transform: 'scale(.5)', opacity: 0 }, { transform: 'scale(1.15)', opacity: 1, offset: .3 }, { transform: 'scale(1.15)', opacity: 1, offset: .45 }, { transform: 'translate(' + s * 26 + 'px,34px) rotate(' + s * 38 + 'deg)', opacity: 0 }], { duration: 900 })); });
+        pl.fall.forEach((x, i) => ps.push(fxAn(x.el, [{ transform: 'none', opacity: 1 }, { transform: 'none', opacity: 1, offset: .4 }, { transform: 'translateY(64px) rotate(' + (i ? 70 : -70) + 'deg)', opacity: 0 }], { duration: 900, easing: 'ease-in' })));
+      } else pl.fall.forEach(x => ps.push(fxAn(x.el, [{ transform: 'none', opacity: 1 }, { transform: 'translateY(-26px) scale(1.5)', opacity: 0 }], { duration: 460 })));
+    }
+    if (org) {
+      const r = rc(org), t = org.closest('.ot');
+      if (L.ev === 'infect') { shake(t); ps.push(burst(r, ['🦠', '🟢'], 7, 34)); }
+      else if (L.ev === 'cure') ps.push(burst(r, ['💚', '✨'], 8, 38));
+      else if (L.ev === 'vaccinate') ps.push(burst(r, ['✨', '💙'], 6, 32));
+      else if (L.ev === 'immunize') ps.push(burst(r, ['⭐', '✨'], 11, 48));
+    }
+    if (c.k === 'glove') g.order.forEach(p => { if (p !== L.u) shake(seat(p)); });
+    if (c.k === 'trick' && g.curse) { const s = seat(g.curse.at), f = seat(L.u); if (s && f) { const a = rc(f), d = ghost({ h: '<span class="bigs">🎃</span>', r: { x: a.x + a.w / 2 - 22, y: a.y, w: 44, h: 44 } }), b = rc(s); ps.push(fxAn(d, [{ transform: 'scale(.4)' }, { transform: 'translate(' + (b.x + b.w / 2 - a.x - a.w / 2) + 'px,' + (b.y - a.y) + 'px) scale(1.4) rotate(360deg)', offset: .8 }, { transform: 'translate(' + (b.x + b.w / 2 - a.x - a.w / 2) + 'px,' + (b.y - a.y) + 'px) scale(.8) rotate(360deg)', opacity: 0 }], { duration: 950 })); shake(s); } }
+    if (ps.length) await Promise.race([Promise.all(ps), fxWait(2200)]);
+  }
+  function fxClear() { fxGh.forEach(e => { if (e.parentNode) e.parentNode.removeChild(e); }); fxGh = []; fxHid = {}; }
+  function confetti() {
+    if (!fxOK() || fxReduce() || document.hidden) return;
+    const cs = ['#E04652', '#35A363', '#3E73D8', '#E3AE28', '#fff'];
+    for (let i = 0; i < 42; i++) {
+      const s = document.createElement('i'); s.className = 'cf'; s.setAttribute('aria-hidden', 'true'); s.style.left = Math.random() * 100 + 'vw'; s.style.background = cs[i % cs.length]; document.body.appendChild(s);
+      const an = s.animate([{ transform: 'translate(0,-30px) rotate(0)' }, { transform: 'translate(' + (Math.random() * 120 - 60) + 'px,' + (innerHeight + 40) + 'px) rotate(' + (360 + Math.random() * 720) + 'deg)' }], { duration: 2200 + Math.random() * 1800, delay: Math.random() * 700, easing: 'cubic-bezier(.2,.4,.6,1)', fill: 'both' });
+      an.onfinish = () => s.remove();
+    }
+  }
+  // Traje de protección usado: escudo sobre quien se defendió
+  let suitSeen = null;
+  function suitDetect() {
+    if (!g || g.status === 'lobby') { suitSeen = null; return; }
+    const ids = g.discard.filter(c => c.k === 'suit').map(c => c.i);
+    if (suitSeen === null) { suitSeen = ids; return; }
+    const nw = ids.filter(i => suitSeen.indexOf(i) < 0); suitSeen = ids;
+    if (!nw.length || !g.last || (g.last.how === 'disc' && g.last.cards.some(c => nw.indexOf(c.i) >= 0)) || (g.last.card && g.last.card.k === 'glove')) return;
+    const l = g.log.slice(-6).reverse().find(x => / usa un Traje de protección/.test(x)); if (!l) return;
+    sfxPlay('suit');
+    const p = g.order.find(u => l.indexOf(g.players[u].name + ' usa un Traje') === 0), s = p && document.querySelector('[data-seat="' + p + '"]');
+    if (!s || !fxOK() || document.hidden) return;
+    const r = rc(s), d = document.createElement('div'); d.className = 'gh'; d.innerHTML = '<span class="bigs xl">🛡️</span>'; d.style.left = (r.x + r.w / 2 - 36) + 'px'; d.style.top = r.y + 'px'; document.body.appendChild(d);
+    fxAn(d, [{ transform: 'scale(.3)', opacity: 0 }, { transform: 'scale(1.2)', opacity: 1, offset: .25 }, { transform: 'scale(1)', opacity: 1, offset: .7 }, { transform: 'scale(1.3)', opacity: 0 }], { duration: 1200 }).then(() => d.remove());
+  }
+
   function fxRect(sel) { const e = document.querySelector(sel); return e ? e.getBoundingClientRect() : null; }
   function fxDest(L) {
     let r = null;
@@ -3566,11 +4186,13 @@ if (typeof module !== 'undefined') module.exports = Bot;
   }
   // mientras la carta vuela hacia el cuerpo, el órgano nuevo aún no se muestra
   function fxHide() {
+    if (fxBusy) Object.keys(fxHid).forEach(s => { const e = document.querySelector(s); if (e) e.style.visibility = 'hidden'; });
     if (!fxBusy || !fxCur || fxCur.to !== 'seat') return;
     const t = document.querySelector('[data-seat="' + fxCur.pid + '"] .obody .ot:last-child'); if (t) t.style.visibility = 'hidden';
   }
   async function fxPlay(L) {
     fxBusy = true; fxCur = L;
+    const plan = L.how === 'play' && fxPre ? fxPlan() : (fxPre = null); fxHide();
     const el = document.createElement('div');
     try {
       const cards = L.how === 'disc' ? L.cards : [L.card];
@@ -3594,14 +4216,18 @@ if (typeof module !== 'undefined') module.exports = Bot;
         const sc = Math.max(.12, Math.min(1, dr.width / (cards.length > 1 ? br.width : w) * (cards.length > 1 ? .8 : 1)));
         await el.animate([{ opacity: 1, transform: 'none' }, { opacity: .85, transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + sc + ')' }], { duration: 520, easing: 'cubic-bezier(.5,0,.8,.4)', fill: 'forwards' }).finished;
       } else await el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, fill: 'forwards' }).finished;
+      if (el.parentNode) el.parentNode.removeChild(el);
+      sfxPlay(Sfx.forPlay(L));
+      if (L.how === 'play' && !red) await fxAct(L, plan);
     } catch (e) { /* una animación cancelada no debe afectar al juego */ }
     if (el.parentNode) el.parentNode.removeChild(el);
+    fxClear();
     fxHold = []; fxBusy = false; fxCur = null;
     if (g) render();
   }
 
   function scheduleBot() {
-    if (botTimer || busy || isSpec()) return;
+    if (botTimer || busy || thinking || isSpec()) return;
     const t = botTask();
     if (!t) return;
     const key = taskKey(t);
@@ -3699,9 +4325,9 @@ if (typeof module !== 'undefined') module.exports = Bot;
     const picked = !!(ui.first && ui.first.pid === pid && ui.first.idx === idx);
     const c = ui.sel;
     const dim = !!(c && (canAct() || inRedir()) && !ui.disc && needsOrgan(c) && !(c.k === 'failed' && !ui.mode) && !isT && !picked);
-    const atts = slot.m.map(x => '<span class="att' + (fresh(x.i) ? ' pop' : '') + '">' + Art.svg(x, { marks: false }) + '</span>').join('');
+    const atts = slot.m.map(x => '<span data-cid="' + x.i + '" class="att' + (fresh(x.i) ? ' pop' : '') + '">' + Art.svg(x, { marks: false }) + '</span>').join('');
     return '<button class="ot ' + size + ' ' + s + (isT ? ' target' : '') + (picked ? ' picked' : '') + (dim ? ' dim' : '') + (fresh(slot.o.i) ? ' pop' : '') +
-      '" data-act="organ" data-p="' + esc(pid) + '" data-i="' + idx + '" aria-label="' + esc(E.ONAME[slot.o.c] + (slot.o.orig === 'wild' ? ' (era multicolor)' : '') + ' de ' + shortName(pid) + ', ' + STLABEL(slot)) + '">' +
+      '" data-oid="' + slot.o.i + '" data-act="organ" data-p="' + esc(pid) + '" data-i="' + idx + '" aria-label="' + esc(E.ONAME[slot.o.c] + (slot.o.orig === 'wild' ? ' (era multicolor)' : '') + ' de ' + shortName(pid) + ', ' + STLABEL(slot)) + '">' +
       (slot.o.orig === 'wild' ? '<span class="wb" title="Era multicolor">🌈</span>' : '') + '<span class="oart">' + Art.svg(slot.o, { marks: false }) + '</span>' +
       '<span class="os">' + STLABEL(slot) + '</span><span class="atts">' + atts + '</span></button>';
   }
@@ -3722,7 +4348,7 @@ if (typeof module !== 'undefined') module.exports = Bot;
     const curse = E.cursed(g, pid) ? '<span class="curse" role="img" aria-label="Truco o trato: no puede ganar" title="Truco o trato: no puede ganar">' + (g.curse.card ? Art.svg(g.curse.card, { marks: false }) : '🎃') + '</span>' : '';
     const organs = body.length ? body.map((sl, i) => organTile(sl, pid, i, (mine || pos === 'me') ? 'lg' : 'sm')).join('') : '<span class="empty">Sin órganos</span>';
     return '<div data-seat="' + esc(pid) + '" class="seat ' + (pos === 'left' || pos === 'right' ? 'side ' : '') + (idle ? 'idle ' : '') + (turn ? 'turn ' : '') + (errT ? 'target' : '') + '"' + (errT ? ' data-act="player" data-p="' + esc(pid) + '"' : (isSpec() && pos !== 'me' ? ' data-act="vp" data-p="' + esc(pid) + '"' : '')) + '>' +
-      '<div class="plate"><span class="av" style="--av:' + col + '">' + (pl.av || isPhoto(pl.ph) ? avOf(pl) : esc(shortName(pid).charAt(0))) + '</span><span class="who"><span class="nm">' + (mine ? 'Tú' : esc(shortName(pid))) + teamBadge(pid) + (hintOn(pid) ? ' <small title="Los bots intentan frenarlo">🎯</small>' : '') + (pl.bot ? ' <small>🤖</small>' : '') + (idle ? ' <small title="Lleva varios turnos sin jugar">💤</small>' : '') + '</span><span class="sub">' + cnt + pips + '</span></span>' + curse + '</div>' +
+      '<div class="plate"><span class="av" style="--av:' + col + '">' + (pl.av || isPhoto(pl.ph) ? avOf(pl) : esc(shortName(pid).charAt(0))) + '</span><span class="who"><span class="nm">' + (mine ? 'Tú' : esc(shortName(pid))) + teamBadge(pid) + (hintOn(pid) ? ' <small title="Los bots intentan frenarlo">🎯</small>' : '') + (pl.bot ? ' <small' + (perOf(pid) ? ' title="' + perOf(pid).n + '">🤖' + perOf(pid).e : '>🤖') + '</small>' : '') + (idle ? ' <small title="Lleva varios turnos sin jugar">💤</small>' : '') + '</span><span class="sub">' + cnt + pips + '</span></span>' + curse + '</div>' +
       '<div class="obody">' + organs + '</div></div>';
   }
 
@@ -3840,7 +4466,7 @@ if (typeof module !== 'undefined') module.exports = Bot;
       '<div class="row"><input id="cd" class="code-in" type="text" maxlength="4" autocomplete="off" placeholder="CÓDIGO" value="' + esc(ui.code) + '">' +
       '<button class="btn alt" data-act="join"' + (db ? '' : ' disabled') + '>Entrar</button></div>' +
       (P2P ? '<button class="btn alt" data-act="speccode"' + (db ? '' : ' disabled') + '>👁 Solo ver esta partida</button>' : '') +
-      (ui.err ? '<p class="err">' + esc(ui.err) + '</p>' : '') + note + '</div>' + onlineBox() + '<div class="card-box">' + statsBtn() + histBtn() + '</div>' + verBox() + rulesHTML();
+      (ui.err ? '<p class="err">' + esc(ui.err) + '</p>' : '') + note + '</div>' + onlineBox() + '<div class="card-box">' + statsBtn() + histBtn() + '</div>' + netBox() + verBox() + rulesHTML();
   }
 
   const OPTS = [
@@ -3861,12 +4487,14 @@ if (typeof module !== 'undefined') module.exports = Bot;
     const col = t => '<div class="tmcol t' + t + '"><h4>' + TEAMCOL[t] + ' Equipo ' + TEAMNAME[t] + '</h4><ul>' + ids.filter(u => teamOf(u) === t).map(u => '<li><span class="av sm" style="--av:' + AVBG[ids.indexOf(u) % AVBG.length] + '">' + avOf(g.players[u].av || isPhoto(g.players[u].ph) ? g.players[u] : { av: '🙂' }) + '</span><span class="tmn">' + esc(g.players[u].name) + (u === me ? ' (tú)' : '') + '</span>' + ((host || u === me) ? '<button class="btn alt sm" data-act="teamsw" data-p="' + esc(u) + '" aria-label="Cambiar de equipo a ' + esc(g.players[u].name) + '">⇄</button>' : '') + '</li>').join('') + '</ul></div>';
     return '<div class="card-box"><h3>Equipos 2 vs 2</h3><div class="teams">' + col(0) + col(1) + '</div><p class="note" style="margin:8px 0 0">' + (teamsReady() ? 'Los turnos se alternan entre un equipo y otro. Gana el equipo cuando cualquiera de los dos completa su cuerpo sano.' : 'Cada equipo necesita 2 jugadores: toca ⇄ para cambiar a alguien de equipo.') + '</p></div>';
   }
+  const perChip = (u, host) => { const P = perOf(u); return '<button class="perb" data-act="botper" data-p="' + esc(u) + '"' + (host ? '' : ' disabled') + ' aria-label="Personalidad de ' + esc(nameOf(u)) + ': ' + (P ? P.n : 'Neutral') + '">' + (P ? P.e + ' ' + P.n : '😐 Neutral') + '</button>'; };
+  function perNote() { const k = PERK.filter(x => Object.keys(g.players).some(u => g.players[u].bot && g.players[u].per === x)); return k.length ? '<p class="note" style="margin:8px 0 0">' + k.map(x => PERS[x].e + ' ' + PERS[x].d).join('<br>') + (g.host === me ? '<br>Toca la personalidad de un bot para cambiarla.' : '') + '</p>' : ''; }
   function lobbyHTML() {
     const ids = Object.keys(g.players);
     const host = g.host === me;
     const o = g.opts || {};
     const takenByOthers = ids.filter(u => u !== me).map(u => g.players[u].av);
-    const list = ids.map(u => '<li><span class="pl"><span class="av sm" style="--av:' + AVBG[ids.indexOf(u) % AVBG.length] + '">' + avOf(g.players[u].av || isPhoto(g.players[u].ph) ? g.players[u] : { av: '🙂' }) + '</span>' + esc(g.players[u].name) + (u === me ? ' (tú)' : '') + (g.players[u].bot ? ' 🤖' : '') + statLine(g.players[u]) + '</span>' +
+    const list = ids.map(u => '<li><span class="pl"><span class="av sm" style="--av:' + AVBG[ids.indexOf(u) % AVBG.length] + '">' + avOf(g.players[u].av || isPhoto(g.players[u].ph) ? g.players[u] : { av: '🙂' }) + '</span>' + esc(g.players[u].name) + (u === me ? ' (tú)' : '') + (g.players[u].bot ? ' 🤖' : '') + statLine(g.players[u]) + (g.players[u].bot ? perChip(u, host) : '') + '</span>' +
       (host && u !== g.host ? '<button class="btn alt sm" data-act="rmbot" data-p="' + esc(u) + '">Quitar</button>' : '<span class="note">' + (u === g.host ? 'anfitrión' : (g.players[u].bot ? 'bot' : '')) + '</span>') + '</li>').join('');
     const secs = (typeof Avatars !== 'undefined' && Avatars.sections) ? Avatars.sections() : null, curAv = (g.players[me] && g.players[me].av) || ui.av;
     if (secs && ui.avSec && !secs.some(s => s.id === ui.avSec)) ui.avSec = '';
@@ -3890,7 +4518,7 @@ if (typeof module !== 'undefined') module.exports = Bot;
       onlineBox() +
       '<div class="card-box"><h3>Jugadores (' + ids.length + ')</h3><ul class="plist">' + list + '</ul>' +
       (host ? '<div class="bar"><button class="btn alt" data-act="addbot"' + (ids.length >= 6 ? ' disabled' : '') + '>Agregar bot</button></div>' +
-        '<p class="note" style="margin:8px 0 0">' + (P2P ? 'Tu navegador es el anfitrión: no cierres esta página mientras juegan (si la cierras, al reabrirla la partida continúa).' : 'Los bots juegan desde tu navegador: deja esta página abierta mientras juegan.') + '</p>' : '') + '</div>' +
+        '<p class="note" style="margin:8px 0 0">' + (P2P ? 'Tu navegador es el anfitrión: no cierres esta página mientras juegan (si la cierras, al reabrirla la partida continúa).' : 'Los bots juegan desde tu navegador: deja esta página abierta mientras juegan.') + '</p>' : '') + perNote() + '</div>' +
       teamBox() +
       scoreBox() +
       turnBox() + botsBox() +
@@ -4046,7 +4674,7 @@ if (typeof module !== 'undefined') module.exports = Bot;
   const NOS_AV = ['n:cosmar', 'n:turo', 'n:davis', 'n:bati'];
   const NOS_PHRASES = ['Llama', 'HDTPM', 'Te voy a coger', 'Me los voy a chingar', 'Chinga tu madre!', 'Ya me tengo que ir!', 'Última y ya', 'Le pegan!', 'No estás viendo?', 'Estás bien wey!', 'Haz algo!'];
   const isNos = () => !!(g && g.players && g.players[me] && NOS_AV.indexOf(g.players[me].av) >= 0);
-  const isPhrase = e => PHRASES.indexOf(e) >= 0 || NOS_PHRASES.indexOf(e) >= 0;
+  const isPhrase = e => PHRASES.indexOf(e) >= 0 || BOTPHR.indexOf(e) >= 0 || NOS_PHRASES.indexOf(e) >= 0;
   const okReact = e => REACTS.indexOf(e) >= 0 || isPhrase(e);
   // ---------- sugerencias a los bots ----------
   const hintAlive = () => { const H = g && g.hint; if (!H || !H.t) return false; const age = (g.turns || 0) - (H.at || 0); return age >= 0 && age < g.order.length * 2; };
@@ -4150,7 +4778,7 @@ if (typeof module !== 'undefined') module.exports = Bot;
     if (!g) { sfxEndInit = false; sfxEndKey = null; return; }
     const key = g.status === 'ended' ? g.code + ':' + (g.winner || '') + ':' + JSON.stringify(g.score || {}) : null;
     if (!sfxEndInit) { sfxEndInit = true; sfxEndKey = key; return; }
-    if (key && key !== sfxEndKey) { const won = iWon(); setTimeout(() => sfxPlay(won ? 'win' : 'lose'), 700); }
+    if (key && key !== sfxEndKey) { const won = iWon(); setTimeout(() => { sfxPlay(won ? 'win' : 'lose'); if (won) confetti(); }, 900); }
     sfxEndKey = key;
   }
   async function askNotif() { try { await Notification.requestPermission(); } catch (e) { } render(); }
@@ -4161,7 +4789,7 @@ if (typeof module !== 'undefined') module.exports = Bot;
     if (c.t === 'o') {
       if (c.c === 'wild') return 'Cuenta como cualquier color. Cuando recibe un virus o una medicina de un color, se convierte en ese órgano y su dueño ya no puede tener otro de ese color. Si lo destruyen, la carta vuelve a ser multicolor.';
       if (c.c === 'bionic') return 'Órgano extra (es el 5.º órgano del duelo). Ningún virus ni medicina le afecta; solo las cartas de tratamiento.';
-      if (c.c === 'mutant') return 'Se juega sacrificando uno de tus órganos: reemplaza al que elijas (con sus virus y medicinas, que se descartan). No se puede jugar si no tienes ningún órgano. Solo los virus y medicinas multicolor lo afectan.';
+      if (c.c === 'mutant') return 'Se juega sacrificando uno de tus órganos que tenga un virus o una medicina: lo reemplaza, y sus virus y medicinas se descartan. Si ninguno tiene nada encima, no se puede jugar. Solo los virus y medicinas multicolor lo afectan.';
       return 'Ponlo en tu cuerpo. Gana quien junte 4 órganos sanos de colores distintos. No puedes tener dos órganos del mismo color.';
     }
     if (c.t === 'v') {
@@ -4224,6 +4852,114 @@ if (typeof module !== 'undefined') module.exports = Bot;
     while (idx.length > HMAX) { const old = idx.pop(); store.del('virus.hist.' + old.id); }
     store.set(HK, JSON.stringify(idx)); store.set('virus.hist.' + H.rec.id, JSON.stringify(H.lines.slice(-HLINES)));
   }
+  // ---------- repetición de la partida ----------
+  const RMAX = 8, RCOL = ['#338ced', '#e76624', '#00a888', '#d28e05', '#e24d8b', '#0aac23'];
+  function repPush(lines) { // foto compacta de la mesa después de cada jugada (solo los números de las cartas)
+    H.pend = (H.pend || []).concat(lines);
+    if (!H.snaps || g.pending || g.redirect || g.sp || (!H.pend.length && H.snaps.length)) return;
+    const O = g.order, L = g.last, s = {
+      b: O.map(u => g.bodies[u].map(sl => [sl.o.i, sl.o.orig ? sl.o.c : 0].concat(sl.m.map(x => x.i)))), h: O.map(u => (g.hands[u] || []).map(c => c.i)),
+      d: g.discard.map(c => c.i), q: (g.quarantine || []).map(c => c.i), t: g.turn, n: g.turns || 0, l: H.pend
+    };
+    if (g.curse) s.c = [g.curse.card.i, O.indexOf(g.curse.at)];
+    if (g.extra) s.e = Object.assign({}, g.extra, { u: O.indexOf(g.extra.u) });
+    const sk = O.map((u, i) => (g.skip && g.skip[u] ? i : -1)).filter(i => i >= 0); if (sk.length) s.k = sk;
+    if (L && L.n !== H.ln) { H.ln = L.n; s.a = [O.indexOf(L.u), L.how === 'disc' ? 1 : 0].concat(L.how === 'disc' ? L.cards.map(c => c.i) : [L.card.i]); }
+    H.pend = []; H.snaps.push(s); if (H.snaps.length > 700) H.snaps.shift();
+  }
+  const rIdx = () => { try { const x = JSON.parse(store.get('virus.replays') || '[]'); return Array.isArray(x) ? x : []; } catch (e) { return []; } };
+  const repGet = id => { try { return JSON.parse(store.get('virus.rep.' + id)); } catch (e) { return null; } };
+  const repHas = id => rIdx().indexOf(id) >= 0;
+  function repSave() {
+    if (!H.rec || !H.snaps || H.snaps.length < 3) return;
+    const id = H.rec.id, op = g.opts || {}, d = { v: 1, o: { evo: !!op.evo, hall: !!op.hall, duel: !!op.duel, yamevoy: !!op.yamevoy, epidemic: !!op.epidemic }, w: g.order.indexOf(g.winner), wt: g.winTeam ? g.winTeam.map(u => g.order.indexOf(u)) : null, tm: g.teams ? g.order.map(u => g.teams[u]) : null,
+      pl: g.order.map(u => ({ n: g.players[u].name, av: g.players[u].av || '', me: u === me ? 1 : 0 })), s: H.snaps };
+    const ix = rIdx().filter(x => x !== id); ix.unshift(id);
+    while (ix.length > RMAX) store.del('virus.rep.' + ix.pop());
+    store.set('virus.rep.' + id, JSON.stringify(d)); store.set('virus.replays', JSON.stringify(ix));
+  }
+  function repState(R, k) { // vuelve a armar la partida a partir de la foto
+    const s = R.d.s[k], D = R.deck, O = R.d.pl.map((_, i) => 'p' + i), used = {}, C = i => { used[i] = 1; return D[i]; }, x = {
+      players: {}, opts: R.d.o, order: O, bodies: {}, hands: {}, turn: s.t, turns: s.n, skip: {}, idle: {}, status: 'playing', winner: null, log: [], score: {}, curse: null, extra: null, pending: null, redirect: null, pl: 0
+    };
+    if (R.d.tm) { x.teams = {}; O.forEach((u, i) => { x.teams[u] = R.d.tm[i]; }); }
+    O.forEach((u, i) => {
+      x.players[u] = { name: R.d.pl[i].n };
+      x.bodies[u] = s.b[i].map(z => { const o = Object.assign({}, C(z[0])); if (z[1]) { o.c = z[1]; o.orig = 'wild'; } return { o, m: z.slice(2).map(C) }; });
+      x.hands[u] = s.h[i].map(C);
+    });
+    x.discard = s.d.map(C); x.quarantine = s.q.map(C);
+    if (s.c) x.curse = { card: C(s.c[0]), at: O[s.c[1]] };
+    if (s.e) x.extra = Object.assign({}, s.e, { u: O[s.e.u] });
+    (s.k || []).forEach(i => { x.skip[O[i]] = true; });
+    x.deck = D.filter(c => !used[c.i]);
+    if (k === R.d.s.length - 1) { x.status = 'ended'; x.winner = O[R.d.w]; if (R.d.wt) x.winTeam = R.d.wt.map(i => O[i]); }
+    return x;
+  }
+  let R = null;
+  const repEl = () => { let e = document.getElementById('rep'); if (!e) { e = document.createElement('div'); e.id = 'rep'; e.setAttribute('role', 'dialog'); e.setAttribute('aria-label', 'Repetición de la partida'); document.body.appendChild(e); e.addEventListener('click', repClick); e.addEventListener('pointermove', ev => { if (ev.buttons && ev.target.closest('.rgraph')) repSeek(ev); }); } return e; };
+  async function repOpen(id) {
+    const d = repGet(id); if (!d || !d.s || !d.s.length) return;
+    R = { id, d, k: 0, play: false, timer: null, deck: [] };
+    E.buildDeck(d.o).forEach(c => { R.deck[c.i] = c; });
+    R.n = d.s.length; ui.hb = ''; render(); repDraw();
+    if (!d.p) { // calcula en segundo plano quién iba ganando en cada jugada
+      const mine = R, P = [];
+      for (let k = 0; k < R.n; k += 12) {
+        const gs = []; for (let j = k; j < Math.min(R.n, k + 12); j++) gs.push(repState(mine, j));
+        const r = (await thAsk({ cmd: 'odds', gs, sims: 60 }, 15000)) || gs.map(x => BotAI.chance(x));
+        if (R !== mine) return;
+        r.forEach((o, i) => P.push(gs[i].order.map(u => Math.round(o[u] * 100)))); mine.prog = P.length / mine.n; repDraw();
+      }
+      d.p = P; store.set('virus.rep.' + id, JSON.stringify(d));
+    }
+    R.key = repKey(R); repDraw();
+  }
+  function repKey(R) { // los momentos en que más cambió la partida
+    const P = R.d.p, w = R.d.w, out = []; if (!P || P.length < 3) return out;
+    const big = []; for (let k = 1; k < P.length - 1; k++) big.push({ k, up: P[k][w] - P[k - 1][w], sw: Math.max(...P[k].map((v, i) => v - P[k - 1][i])) });
+    const dec = big.slice().sort((a, b) => b.up - a.up)[0]; if (dec && dec.up >= 8) out.push({ k: dec.k, t: '⭐ Jugada decisiva', s: R.d.pl[w].n + ' sube de ' + P[dec.k - 1][w] + '% a ' + P[dec.k][w] + '%' });
+    big.sort((a, b) => b.sw - a.sw); for (const x of big) { if (out.length >= 3 || x.sw < 15) break; if (out.some(o => Math.abs(o.k - x.k) < 2)) continue; const i = P[x.k].reduce((m, v, j) => (v - P[x.k - 1][j] > P[x.k][m] - P[x.k - 1][m] ? j : m), 0); out.push({ k: x.k, t: '⚡ Giro', s: R.d.pl[i].n + ' sube de ' + P[x.k - 1][i] + '% a ' + P[x.k][i] + '%' }); }
+    return out;
+  }
+  function repGraph() {
+    const P = R.d.p, W = 340, H0 = 118, L = 36, T = 8, B = 100, X = k => L + (W - L - 8) * (R.n > 1 ? k / (R.n - 1) : 0), Y = v => T + (B - T) * (1 - v / 100);
+    if (!P) return '<div class="rwait">Calculando quién iba ganando… ' + Math.round((R.prog || 0) * 100) + '%</div>';
+    const line = i => P.map((p, k) => (k ? 'L' : 'M') + X(k).toFixed(1) + ' ' + Y(p[i]).toFixed(1)).join('');
+    const ids = R.d.pl.map((_, i) => i).sort((a, b) => (a === R.d.w) - (b === R.d.w));
+    return '<svg class="rgraph" viewBox="0 0 ' + W + ' ' + H0 + '" role="img" aria-label="Probabilidad de ganar de cada jugador, jugada por jugada">' + [0, 50, 100].map(v => '<line x1="' + L + '" x2="' + (W - 8) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#2f4450"/><text x="' + (L - 5) + '" y="' + (Y(v) + 3.5) + '" text-anchor="end">' + v + '%</text>').join('') +
+      ids.map(i => '<path d="' + line(i) + '" fill="none" stroke="' + RCOL[i] + '" stroke-width="' + (i === R.d.w ? 3 : 1.8) + '" stroke-linejoin="round"' + (i === R.d.w ? '' : ' opacity=".85"') + '/>').join('') +
+      (R.key || []).map(m => '<text x="' + X(m.k) + '" y="' + (B + 14) + '" text-anchor="middle">' + m.t.slice(0, 2).trim() + '</text>').join('') +
+      '<line x1="' + X(R.k) + '" x2="' + X(R.k) + '" y1="' + T + '" y2="' + B + '" stroke="#fff" stroke-width="1.2"/>' + ids.map(i => '<circle cx="' + X(R.k) + '" cy="' + Y(P[R.k][i]) + '" r="4" fill="' + RCOL[i] + '" stroke="#13222b" stroke-width="2"/>').join('') + '</svg>';
+  }
+  function repDraw() {
+    if (!R) return;
+    const e = repEl(), s = R.d.s[R.k], x = repState(R, R.k), P = R.d.p, act = s.a, old = e.querySelector('.rbody'), sc = old ? old.scrollTop : 0;
+    const art = (c, cls) => '<span class="' + cls + '">' + Art.svg(c, { marks: false }) + '</span>';
+    const rows = R.d.pl.map((p, i) => {
+      const u = 'p' + i, on = act && act[0] === i;
+      return '<div class="rrow' + (on ? ' on' : '') + '"><div class="rwho"><span class="rav">' + avOf({ av: p.av }) + '</span><span class="rnm"><i style="background:' + RCOL[i] + '"></i>' + esc(p.n.replace(/^Bot /, '')) + (R.d.w === i && R.k === R.n - 1 ? ' 🏆' : '') + (x.curse && x.curse.at === u ? ' 🎃' : '') + '</span><b>' + (P ? P[R.k][i] + '%' : '') + '</b></div>' +
+        '<div class="rbod">' + (x.bodies[u].map(sl => '<span class="ro ' + E.st(sl) + '">' + art(sl.o, 'roa') + '<span class="rat">' + sl.m.map(m => art(m, 'rm')).join('') + '</span></span>').join('') || '<small>Sin órganos</small>') + '</div><div class="rhand">' + x.hands[u].map(c => art(c, 'rh')).join('') + '</div></div>';
+    }).join('');
+    e.innerHTML = '<div class="rbox"><div class="histhead"><h3>🎬 Repetición</h3><button class="menubtn" data-r="close" aria-label="Cerrar">✕</button></div>' + repGraph() +
+      '<div class="rbody">' + (R.key && R.key.length ? '<div class="rkeys">' + R.key.map(m => '<button data-r="go" data-k="' + m.k + '"' + (m.k === R.k ? ' class="on"' : '') + '><b>' + m.t + '</b><small>' + esc(m.s) + '</small></button>').join('') + '</div>' : '') +
+      '<div class="rplay">' + (act ? '<span class="rcards">' + act.slice(2).map(i => art(R.deck[i], 'rc')).join('') + '</span>' : '') + '<div>' + s.l.map(l => '<p>' + esc(l) + '</p>').join('') + '</div></div>' + rows + '<p class="rnote">A la derecha de cada quien, las cartas que tenía en la mano. El porcentaje es un cálculo aproximado, simulando finales desde ese momento.</p></div>' +
+      '<div class="rctl"><button data-r="first" aria-label="Ir al inicio">⏮</button><button data-r="prev" aria-label="Jugada anterior">◀</button><button class="big" data-r="play" aria-label="' + (R.play ? 'Pausar' : 'Reproducir') + '">' + (R.play ? '⏸' : '▶️') + '</button><button data-r="next" aria-label="Jugada siguiente">▶</button><button data-r="last" aria-label="Ir al final">⏭</button><span>' + (R.k + 1) + ' de ' + R.n + '</span></div></div>';
+    const nb = e.querySelector('.rbody'); if (nb) nb.scrollTop = sc;
+  }
+  function repGo(k) { R.k = Math.max(0, Math.min(R.n - 1, k)); repDraw(); }
+  function repSeek(ev) { const s = document.querySelector('#rep .rgraph'); if (!s || !R) return; const b = s.getBoundingClientRect(), x = (ev.clientX - b.left) / b.width * 340; const k = Math.round((x - 36) / 296 * (R.n - 1)); if (k !== R.k) repGo(k); }
+  function repStop() { if (R) { R.play = false; clearInterval(R.timer); } }
+  function repClick(ev) {
+    if (!R) return;
+    const b = ev.target.closest('[data-r]');
+    if (!b) { if (ev.target.closest('.rgraph')) { repStop(); repSeek(ev); } return; }
+    const a = b.dataset.r;
+    if (a === 'close') { repStop(); R = null; const e = document.getElementById('rep'); if (e) e.remove(); return; }
+    if (a === 'play') { if (R.play) repStop(); else { R.play = true; if (R.k >= R.n - 1) R.k = 0; R.timer = setInterval(() => { if (!R || !R.play) return; if (R.k >= R.n - 1) repStop(); else R.k++; repDraw(); }, 1700); } return repDraw(); }
+    repStop(); repGo(a === 'go' ? +b.dataset.k : a === 'first' ? 0 : a === 'prev' ? R.k - 1 : a === 'next' ? R.k + 1 : R.n - 1);
+  }
+
   const hSchedule = () => { if (!H.timer) H.timer = setTimeout(hFlush, 1200); };
   const hOpts = o => { o = o || {}; const t = []; if (o.evo) t.push('Evolution'); if (o.hall) t.push('Halloween'); if (o.duel) t.push('Duelo'); if (o.epidemic) t.push('Epidemia'); if (o.yamevoy) t.push('Ya me voy'); if (o.teams) t.push('2 vs 2'); return (t.length ? t.join(' + ') : 'Virus! clásico') + (o.turn !== undefined ? ' · turno ' + (o.turn ? o.turn + ' s' : 'sin límite') : ''); };
   function hFinal() {
@@ -4241,12 +4977,14 @@ if (typeof module !== 'undefined') module.exports = Bot;
       if (H.rec) hFlush();
       H.rec = { id: g.code + '-' + Date.now().toString(36), code: g.code, t0: Date.now(), t1: 0, ended: false, win: '', n: 0, ver: window.VIRUS_BUILD || '', op: hOpts(g.opts), late: seq > 4 ? 1 : 0,
         pl: g.order.map(u => ({ n: g.players[u].name, b: g.players[u].bot ? 1 : 0, me: u === me ? 1 : 0 })) };
-      H.lines = []; H.prev = [];
+      H.lines = []; H.prev = []; H.snaps = []; H.pend = []; H.ln = -1;
     }
-    const cur = g.log; let m = 0;
+    const cur = g.log; let m = 0; const n0 = H.lines.length;
     for (let k = Math.min(H.prev.length, cur.length); k > 0; k--) { let same = true; for (let j = 0; j < k; j++) { if (H.prev[H.prev.length - k + j] !== cur[j]) { same = false; break; } } if (same) { m = k; break; } }
     if (H.prev.length && !m && cur.length) H.lines.push('… (se perdieron algunas jugadas por la conexión) …');
     for (let j = m; j < cur.length; j++) H.lines.push(cur[j]);
+    repPush(H.lines.slice(n0));
+    if (g.status === 'ended' && !H.rec.ended) repSave();
     H.prev = cur.slice(); H.seq = seq; H.st = g.status; H.rec.n = H.lines.length;
     if (g.status === 'ended' && !H.rec.ended) { H.rec.ended = true; H.rec.t1 = Date.now(); H.rec.win = g.winTeam ? g.winTeam.map(u => g.players[u] ? g.players[u].name : '').join(' y ') : (g.players[g.winner] ? g.players[g.winner].name : ''); H.rec.fin = hFinal(); hFlush(); }
     else hSchedule();
@@ -4275,6 +5013,7 @@ if (typeof module !== 'undefined') module.exports = Bot;
       const lines = (H.rec && H.rec.id === r.id) ? H.lines : hLines(r.id);
       head = '<h3>🗒️ Sala ' + esc(r.code) + '</h3>';
       body = '<p class="note" style="margin:0 0 6px">' + esc(fmtDate(r.t0)) + ' · versión ' + esc(r.ver || '?') + '<br>' + esc(r.op || '') + '<br>' + esc((r.pl || []).map(p => p.n + (p.b ? ' 🤖' : '')).join(', ')) + '<br><b>' + (r.ended ? 'Ganó ' + esc(r.win || '?') : 'No se terminó') + '</b>' + (r.late ? ' · se empezó a guardar a media partida' : '') + '</p>' +
+        (repHas(r.id) ? '<button class="btn" data-act="rep" data-id="' + esc(r.id) + '" style="margin-bottom:8px">🎬 Ver repetición</button>' : '') +
         '<ol class="histlist hbtext">' + lines.map(l => '<li><span>' + esc(l) + '</span></li>').join('') + (r.fin ? '<li class="hbfin"><b>Estado final</b></li>' + r.fin.map(l => '<li><span>' + esc(l) + '</span></li>').join('') : '') + '</ol>' +
         '<div class="bar wrapbar" style="margin-top:10px"><button class="btn" data-act="hbcopy">' + (ui.hbCopied ? '¡Copiado!' : '📋 Copiar texto') + '</button>' + (navigator.share ? '<button class="btn alt" data-act="hbshare">📤 Compartir</button>' : '') +
         '<button class="btn alt" data-act="hbdel">' + (ui.hbConfirm === r.id ? '¿Seguro? Toca otra vez' : '🗑️ Borrar esta partida') + '</button></div>';
@@ -4321,6 +5060,21 @@ if (typeof module !== 'undefined') module.exports = Bot;
     if (cur && cur.g === mine.g && cur.w === mine.w && cur.s === mine.s) return;
     if (Date.now() - stSyncAt < 2000) return; stSyncAt = Date.now();
     const p = {}; p[me] = { st: mine }; updatePlayers(p);
+  }
+  // ---------- prueba de conexión ----------
+  async function netRun() {
+    if (ui.net === 'wait' || !window.VIRUS_NET || !VIRUS_NET.test) return;
+    ui.net = 'wait'; render();
+    try { ui.net = await VIRUS_NET.test(); } catch (e) { ui.net = { sig: false, stun: false, relay: false, own: null }; }
+    if (!g) render();
+  }
+  function netBox() {
+    if (!P2P) return '';
+    const r = ui.net, li = (ok, a, b) => '<li>' + (ok ? '✅ ' : '❌ ') + (ok ? a : b) + '</li>';
+    let out = '';
+    if (r && r !== 'wait') out = '<ul class="netl">' + li(r.sig, 'Llegas al servicio que junta a los jugadores.', 'No llegas al servicio que junta a los jugadores. Revisa tu internet.') + li(r.stun, 'Tu red permite conexión directa.', 'Tu red no permite averiguar la conexión directa: vas a depender del puente.') +
+      li(r.relay, 'El servidor puente responde' + (r.own ? ' (el propio).' : '.'), 'El servidor puente no responde: si tu red o la de un amigo es estricta, no van a poder conectarse.') + (r.own === false ? li(false, '', 'El puente propio (conexion.json) no funciona: revisa la clave.') : '') + '</ul>';
+    return '<div class="card-box"><button class="btn alt" data-act="nettest"' + (r === 'wait' ? ' disabled' : '') + '>📶 ' + (r === 'wait' ? 'Probando tu conexión…' : 'Probar mi conexión') + '</button>' + out + '</div>';
   }
   const statsBtn = () => '<button class="btn alt" data-act="stats">📊 Mis estadísticas</button>';
   function statsHTML() {
@@ -4449,6 +5203,7 @@ if (typeof module !== 'undefined') module.exports = Bot;
       if (spec) overlay = '<div class="overlay"><div class="card-box banner"><h2>' + (tw ? 'Ganó el equipo de ' + esc(wn) : esc(shortName(g.winner)) + ' ganó') + '</h2><p class="note">La partida terminó. Cuando quieras, sal y arma una sala para invitarlos a jugar contigo.</p><div class="bar"><button class="btn" data-act="leave">Salir</button></div></div></div>';
       else overlay = '<div class="overlay"><div class="card-box banner"><h2>' + (tw ? (won ? '¡Ganó tu equipo!' : 'Ganó el equipo de ' + esc(wn)) : (won ? '¡Ganaste!' : esc(shortName(g.winner)) + ' ganó')) + '</h2>' +
         '<p class="note">' + (tw ? (g.winner === me ? 'Completaste un cuerpo sano y tu equipo gana.' : esc(shortName(g.winner)) + ' completó un cuerpo sano y el equipo gana.') : (won ? 'Completaste un cuerpo sano.' : 'Completó un cuerpo sano.')) + '</p>' + scoreLine() + '<div class="bar">' +
+        (H.rec && repHas(H.rec.id) ? '<button class="btn alt" data-act="rep" data-id="' + esc(H.rec.id) + '">🎬 Ver repetición</button>' : '') +
         '<button class="btn alt" data-act="share"' + (ui.sharing ? ' disabled' : '') + '>' + (ui.sharing ? 'Preparando…' : '📤 Compartir resultado') + '</button>' +
         (g.host === me ? '<button class="btn" data-act="again">Nueva partida</button>' : '<button class="btn alt" disabled>Esperando al anfitrión</button>') +
         '<button class="btn alt" data-act="leave">Salir</button></div></div></div>';
@@ -4497,7 +5252,7 @@ if (typeof module !== 'undefined') module.exports = Bot;
   }
   function render() {
     const fxNew = fxDetect();
-    reactDetect(); alertDetect(); sfxEndDetect(); statsEndDetect(); syncStats(); histTrack();
+    botTalk(); reactDetect(); alertDetect(); sfxEndDetect(); statsEndDetect(); syncStats(); histTrack();
     if (!g || g.status !== 'playing') { seen.clear(); seenReady = false; }
     renderIds = [];
     let html;
@@ -4513,8 +5268,8 @@ if (typeof module !== 'undefined') module.exports = Bot;
     scheduleEnforcer();
     syncClock();
     presTouch();
-    if (fxNew) fxPlay(fxNew);
-    fxHide();
+    if (fxNew && !fxBusy) fxPlay(fxNew);
+    fxHide(); suitDetect();
   }
 
   function readInputs() {
@@ -4561,6 +5316,8 @@ if (typeof module !== 'undefined') module.exports = Bot;
     if (act === 'hb') { ui.hb = 'list'; ui.menu = false; ui.hbConfirm = null; return render(); }
     if (act === 'hbclose') { if (t.classList.contains('histov') && e.target !== t) return; ui.hb = null; ui.hbConfirm = null; return render(); }
     if (act === 'hbback') { ui.hb = 'list'; ui.hbConfirm = null; return render(); }
+    if (act === 'nettest') return netRun();
+    if (act === 'rep') return repOpen(t.dataset.id);
     if (act === 'hbopen') { ui.hb = t.dataset.id; ui.hbConfirm = null; return render(); }
     if (act === 'hbcopy') return hCopy();
     if (act === 'hbshare') { const r = hIdx().find(x => x.id === ui.hb); if (r) { try { navigator.share({ title: 'Virus! sala ' + r.code, text: hText(r, (H.rec && H.rec.id === r.id) ? H.lines : hLines(r.id)) }); } catch (e) { } } return; }
@@ -4582,6 +5339,7 @@ if (typeof module !== 'undefined') module.exports = Bot;
     if (act === 'start') return startGame();
     if (act === 'again') return again();
     if (act === 'addbot') return addBot();
+    if (act === 'botper') return cycleBotPer(t.dataset.p);
     if (act === 'rmbot') return removeBot(t.dataset.p);
     if (act === 'teamsw') return switchTeam(t.dataset.p);
     if (act === 'menu') { ui.menu = !ui.menu; ui.confirm = ''; return render(); }
