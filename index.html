@@ -6,7 +6,7 @@
 <title>Virus!</title>
 <meta name="description" content="Virus! el juego de cartas, en línea y sin cuentas">
 <meta name="theme-color" content="#0F473A">
-<script>window.VIRUS_BUILD='28-dic 14:40';</script>
+<script>window.VIRUS_BUILD='30-dic 11:45';</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -452,7 +452,7 @@ details.log div { padding: 2px 0; }
 .netl { list-style: none; margin: 10px 0 0; padding: 0; font-size: 14px; line-height: 1.4; display: grid; gap: 6px; }
 #rep { position: fixed; inset: 0; z-index: 65; background: #0b161c; color: #e4edf1; display: flex; justify-content: center; }
 #rep .rbox { width: 100%; max-width: 560px; display: flex; flex-direction: column; padding: calc(10px + env(safe-area-inset-top, 0px)) 12px calc(10px + env(safe-area-inset-bottom, 0px)); min-height: 0; }
-#rep .histhead h3 { color: #fff; } #rep .menubtn { background: #1c303b; color: #fff; border-color: #2f4450; }
+#rep .histhead h3 { color: #fff; } .rlv { font-size: 13px; font-weight: 600; color: #a9bcc6; margin-left: 6px; } #rep .menubtn { background: #1c303b; color: #fff; border-color: #2f4450; }
 .rgraph { display: block; width: 100%; background: #13222b; border-radius: 12px; touch-action: none; flex: none; } .rgraph text { font-size: 10px; fill: #a9bcc6; }
 .rwait { background: #13222b; border-radius: 12px; padding: 34px 12px; text-align: center; font-size: 14px; color: #a9bcc6; flex: none; }
 .rbody { overflow-y: auto; flex: 1; min-height: 0; padding: 8px 0; }
@@ -732,9 +732,11 @@ details.log div { padding: 2px 0; }
     });
   }
 
+  const LOCAL = 'SOLO'; // sala sin internet (los códigos al azar no llevan la letra O, así que nunca choca)
   function becomeHost(code, doc) {
     return new Promise((res, rej) => {
       closeAll();
+      if (code === LOCAL) { N.role = 'host'; N.code = code; N.doc = doc; N.conns = {}; if (doc) doc.hp = myId; saveHost(); V.peers = []; res(); return; }
       let opened = false;
       const peer = new Peer('virus-' + code, peerOpts());
       N.peer = peer; N.role = 'host'; N.code = code; N.doc = doc; N.conns = {};
@@ -899,7 +901,7 @@ details.log div { padding: 2px 0; }
           if (saved && saved.code === code && saved.doc && saved.doc.host === myId) { // el anfitrión vuelve a abrir la página
             try { await becomeHost(code, saved.doc); return snap(); } catch (e) { }
           }
-          const ok = await connectGuest(code);
+          const ok = code === LOCAL ? false : await connectGuest(code);
           if (!ok) { closeAll(); N.doc = null; return snap(); }
           if (saved && saved.code === code && N.doc && N.doc.host !== myId) store.del('virus.host'); // la sala ya la lleva otro
           return snap();
@@ -2984,8 +2986,8 @@ const Bot = (function () {
     const hint = activeHint(g, u), hs0 = hint ? S(g, hint).s : 0;
     const moves = legalMoves(g, u), cands = []; let winMove = null;
     if (cfg.rnd && !hint && Math.random() < cfg.rnd) { // nivel fácil: a veces juega sin pensar
-      if (moves.length && Math.random() < 0.6) { const m = moves[Math.floor(Math.random() * moves.length)]; return { type: 'play', cardId: m.c.i, a: m.a }; }
-      if (!ex) { const ids = hand.slice().sort(() => Math.random() - 0.5).slice(0, 1 + Math.floor(Math.random() * 3)).map(c => c.i); return { type: 'discard', ids }; }
+      if (moves.length && Math.random() < 0.6 && levelOf(g, u) === 'easy') { const m = moves[Math.floor(Math.random() * moves.length)]; return { type: 'play', cardId: m.c.i, a: m.a }; }
+      if (!ex && levelOf(g, u) === 'easy' && !moves.some(m => m.c.t === 'o' && m.c.c !== 'mutant')) { const ids = hand.slice().sort(() => Math.random() - 0.5).slice(0, 1 + Math.floor(Math.random() * 3)).map(c => c.i); return { type: 'discard', ids }; }
     }
     moves.forEach(m => {
       const r = E.apply(g, u, m.c.i, m.a, { noSuit: true });
@@ -3235,6 +3237,7 @@ const Bot = (function () {
     return E.discardCards(g, u, ex ? ids.slice(0, 1) : ids.slice(0, 3));
   }
 
+  const LAM = 0.1;
   // Rasgos de cada jugador para estimar quién va ganando
   function feats(g, p, f) {
     f = f || new Float64Array(NF); f.fill(0);
@@ -3320,6 +3323,27 @@ const Bot = (function () {
     }
     return out;
   }
+  // Sentido común: qué tanto mejora la mesa cada opción a simple vista (-1 a 1). Se suma a lo que digan las simulaciones, que solas confunden «me da igual» con «conviene».
+  function sense(g, u, opts) {
+    const cfg = CFG.hard, base = V(g, u, cfg, 0), hand = g.hands[u], useful = {};
+    hand.forEach(c => { // cartas que da pena tirar
+      if (c.t === 'o' && c.c !== 'mutant' && E.canReceive(g.bodies[u], c, -1)) useful[c.i] = hand.some(x => x !== c && x.t === 'o' && x.c === c.c && x.i < c.i) ? 0.2 : 1;
+      else useful[c.i] = Math.max(0, Math.min(1, keepValue(g, u, c) / 8));
+    });
+    opts.forEach(x => {
+      let d = 0;
+      if (x.c) {
+        const r = E.apply(g, u, x.c.i, x.a, { noSuit: true }); if (r.err) { x.sn = -1; return; }
+        d = V(r.g, u, cfg, 0) - base; const k = x.c.k;
+        if (k === 'glove') d += 3 * (g.order.length - 1) + 8 * g.order.filter(p => p !== u && !E.mate(g, u, p) && S(g, p).h >= E.goal(g) - 1).length;
+        if (k === 'overtime') d += hand.length >= 3 ? 6 : 1;
+        if (k === 'second') d += 2;
+        if (k === 'apparition') d += 3;
+        x.sn = Math.max(-1, Math.min(1, d / 14));
+      } else if (x.mv && x.mv.type === 'discard') x.sn = -0.35 * x.mv.ids.reduce((a, i) => a + (useful[i] || 0), 0) + 0.02 * x.mv.ids.length;
+      else x.sn = 0;
+    });
+  }
   // Piensa: simula cada opción y va descartando las peores hasta quedarse con una. ms: tiempo máximo; sims: número máximo de partidas imaginarias.
   function think(g, u, o) {
     o = o || {};
@@ -3327,7 +3351,11 @@ const Bot = (function () {
     let opts = optionsOf(g, u);
     if (!opts.length) return null;
     const hint = activeHint(g, u);
-    if (hint && !g.pending && !g.redirect) { // sugerencia de los humanos: si puede ganar, gana; si no, elige entre las jugadas que de verdad perjudican a esa persona
+    if (!g.pending && !g.redirect) { // si puede ganar, gana
+      const w = opts.find(x => { if (!x.c) return false; const r = E.apply(g, u, x.c.i, x.a, { noSuit: true }); return !r.err && r.g.status === 'ended' && (r.g.winTeam ? r.g.winTeam.indexOf(u) >= 0 : r.g.winner === u); });
+      if (w) return { mv: w.mv, p: 1, n: 0 };
+    }
+    if (hint && !g.pending && !g.redirect) { // sugerencia de los humanos: elige entre las jugadas que de verdad perjudican a esa persona
       const s0 = S(g, hint).s, res = opts.map(x => (x.c ? E.apply(g, u, x.c.i, x.a, { noSuit: true }) : { err: 1 }));
       const wins = opts.filter((x, i) => !res[i].err && res[i].g.status === 'ended' && (res[i].g.winTeam ? res[i].g.winTeam.indexOf(u) >= 0 : res[i].g.winner === u));
       if (wins.length) return { mv: wins[0].mv, p: 1, n: 0 };
@@ -3337,6 +3365,10 @@ const Bot = (function () {
     if (opts.length === 1) return { mv: opts[0].mv, p: null, n: 0 };
     const pool = unseenPool(g, u);
     opts.forEach(x => { x.s = 0; x.n = 0; x.tb = x.c ? 0.03 * taste(g, u, x.c, x.a) : 0; });
+    if (!g.pending && !g.redirect) {
+      if (opts.some(x => x.c && x.c.t === 'o' && x.c.c !== 'mutant')) { const o2 = opts.filter(x => !(x.mv && x.mv.type === 'discard')); if (o2.length) opts = o2; } // con un órgano que se puede poner, nunca pasa el turno descartando
+      const lam = o.lam === undefined ? LAM : o.lam; if (lam) { sense(g, u, opts); opts.forEach(x => { x.tb += lam * x.sn; }); }
+    }
     let total = 0;
     E.fast(true);
     try {
@@ -3593,13 +3625,28 @@ const Sfx = (function () {
         const s = await db.doc('games/' + code).get();
         if (s.exists) continue;
         const p = {}; p[me] = { name: ui.name.trim(), av: ui.av }; if (isPhoto(ui.photo)) p[me].ph = ui.photo; if (loadStats().g) p[me].st = stSummary(loadStats());
-        await db.doc('games/' + code).set({ code, host: me, status: 'lobby', players: p, opts: { evo: true, hall: true, epidemic: false, duel: false, turn: 30, botLvl: 'normal' } });
+        await db.doc('games/' + code).set({ code, host: me, status: 'lobby', players: p, opts: { evo: true, hall: true, epidemic: false, duel: false, turn: 30, botLvl: 'expert' } });
         store.set('virus.room', code); ui.err = '';
         subscribe(code);
         return;
       }
       setErr('No se pudo crear la sala. Intenta otra vez.');
-    } catch (e) { setErr(errMsg(e) || (P2P ? 'No se pudo crear la sala. Revisa tu conexión e intenta de nuevo.' : 'No se pudo crear la sala.') + (e && e.message ? ' (' + e.message + ')' : '')); }
+    } catch (e) { setErr(errMsg(e) || (P2P ? 'No se pudo crear la sala. Revisa tu conexión, o usa «Jugar sin internet».' : 'No se pudo crear la sala.') + (e && e.message ? ' (' + e.message + ')' : '')); }
+  }
+
+  const isSolo = () => !!(g && g.code === 'SOLO');
+  async function soloGame() { // partida contra bots, sin conexión
+    window.__virusSpec = false;
+    readInputs();
+    if (!ui.name.trim()) return setErr('Escribe tu nombre primero.');
+    if (!db || g || busy) return;
+    const p = {}; p[me] = { name: ui.name.trim(), av: ui.av }; if (isPhoto(ui.photo)) p[me].ph = ui.photo; if (loadStats().g) p[me].st = stSummary(loadStats());
+    BOT_NAMES.slice(0, 3).forEach((n, i) => { p['bot_' + Math.random().toString(36).slice(2, 8)] = { name: 'Bot ' + n, bot: true, av: unusedAvatar(p), per: PERK[i] }; });
+    try {
+      await db.doc('games/SOLO').set({ code: 'SOLO', host: me, status: 'lobby', players: p, opts: { evo: true, hall: true, epidemic: false, duel: false, turn: 0, botLvl: 'expert' } });
+      store.set('virus.room', 'SOLO'); ui.err = ''; ui.invite = '';
+      subscribe('SOLO');
+    } catch (e) { setErr('No se pudo abrir la partida sin internet.'); }
   }
 
   function endSpec(msg) {
@@ -4289,6 +4336,8 @@ const Sfx = (function () {
   // Versión instalada y botón para forzar la actualización (solo en la versión de GitHub/teléfono)
   const verBox = () => window.VIRUS_BUILD ? '<p class="note ver">Versión ' + esc(window.VIRUS_BUILD) + ' · ¿No ves los cambios nuevos? <button class="linkbtn" data-act="refreshapp">Actualizar app</button></p>' : '';
   async function hardRefresh() {
+    try { const r = await fetch(location.href.split('#')[0].split('?')[0] + '?ping=' + Date.now(), { method: 'HEAD', cache: 'no-store' }); if (!r.ok) throw 0; }
+    catch (e) { return setErr('Sin internet no se puede actualizar. Tu versión guardada sigue funcionando.'); }
     try { const rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map(r => r.unregister())); } catch (e) { }
     try { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); } catch (e) { }
     location.replace(location.href.split('#')[0].split('?')[0] + '?v=' + Date.now() + location.hash);
@@ -4296,12 +4345,12 @@ const Sfx = (function () {
   const voiceErr = () => { const V = window.VIRUS_VOICE; return V && V.err() ? '<div class="netbar vbar">' + esc(V.err()) + '</div>' : ''; };
   const netBanner = () => ((P2P && window.__netState === 'reconnecting') ? '<div class="netbar">Reconectando con el anfitrión…</div>' : '') + voiceErr();
   const voiceBtn = () => {
-    const V = window.VIRUS_VOICE; if (!V) return '';
+    const V = window.VIRUS_VOICE; if (!V || isSolo()) return '';
     const on = V.on();
     return '<button class="menubtn vbtn' + (on ? ' on' : '') + (V.busy() ? ' busy' : '') + '" data-act="voice" aria-pressed="' + on + '" aria-label="' + (on ? 'Apagar micrófono' : 'Encender micrófono') + '">🎤</button>';
   };
   const voiceBox = () => {
-    const V = window.VIRUS_VOICE; if (!V) return '';
+    const V = window.VIRUS_VOICE; if (!V || isSolo()) return '';
     const on = V.on();
     return '<div class="card-box"><h3>Chat de voz</h3><p class="note" style="margin:0 0 8px">Habla con tus amigos mientras juegan. Todos escuchan automáticamente; tú decides cuándo encender tu micrófono. Con audífonos no hay eco.</p>' +
       '<div class="bar"><button class="btn' + (on ? '' : ' alt') + '" data-act="voice">' + (V.busy() ? 'Abriendo micrófono…' : on ? '🎤 Micrófono encendido (toca para apagar)' : '🎤 Encender micrófono') + '</button></div></div>';
@@ -4369,7 +4418,7 @@ const Sfx = (function () {
   }
 
   // ---------- en línea e invitaciones ----------
-  const ST_TXT = { menu: 'En el menú', lobby: 'En una sala de espera', playing: 'Jugando', ended: 'Acaba de terminar una partida', spec: 'Viendo una partida' };
+  const ST_TXT = { menu: 'En el menú', lobby: 'En una sala de espera', playing: 'Jugando', ended: 'Acaba de terminar una partida', spec: 'Viendo una partida', solo: 'Jugando contra bots' };
   function onlineInner() {
     const list = (ui.online || []).filter(x => x.id !== me);
     const inLobbyMe = !!(g && g.status === 'lobby' && g.players && g.players[me]);
@@ -4423,7 +4472,8 @@ const Sfx = (function () {
   function presProfile() {
     if (!ui.name || !ui.name.trim()) return null;
     let st = 'menu', room = null, n = 0;
-    if (g) {
+    if (isSolo()) st = 'solo';
+    else if (g) {
       room = g.code; n = Object.keys(g.players || {}).length;
       st = isSpec() ? 'spec' : (g.status === 'lobby' ? 'lobby' : g.status === 'playing' ? 'playing' : 'ended');
     }
@@ -4465,7 +4515,8 @@ const Sfx = (function () {
       '<div class="note" style="text-align:center">o entra a una sala</div>' +
       '<div class="row"><input id="cd" class="code-in" type="text" maxlength="4" autocomplete="off" placeholder="CÓDIGO" value="' + esc(ui.code) + '">' +
       '<button class="btn alt" data-act="join"' + (db ? '' : ' disabled') + '>Entrar</button></div>' +
-      (P2P ? '<button class="btn alt" data-act="speccode"' + (db ? '' : ' disabled') + '>👁 Solo ver esta partida</button>' : '') +
+      (P2P ? '<button class="btn alt" data-act="speccode"' + (db ? '' : ' disabled') + '>👁 Solo ver esta partida</button>' +
+        '<button class="btn alt" data-act="solo"' + (db ? '' : ' disabled') + '>✈️ Jugar sin internet (contra bots)</button>' + (navigator.onLine === false ? '<p class="note" style="margin:0">No tienes internet: puedes jugar contra bots. Para jugar con tus amigos hace falta conexión.</p>' : '') : '') +
       (ui.err ? '<p class="err">' + esc(ui.err) + '</p>' : '') + note + '</div>' + onlineBox() + '<div class="card-box">' + statsBtn() + histBtn() + '</div>' + netBox() + verBox() + rulesHTML();
   }
 
@@ -4510,15 +4561,15 @@ const Sfx = (function () {
       return '<button class="opt' + (on && !off ? ' on' : '') + '" data-act="opt" data-k="' + x.k + '"' + (!host || off ? ' disabled' : '') + ' aria-pressed="' + (on && !off) + '"><span class="ot-t">' + x.t + '</span><span class="ot-d">' + x.d + '</span></button>';
     }).join('');
     const manual = ui.copied === 'manual' ? '<input class="copybox" id="cb" type="text" readonly value="' + esc(inviteLink()) + '" onfocus="this.select()">' : '';
-    return '<div class="hero"><p class="note" style="margin:0">Código de la sala</p><div class="room-code">' + esc(g.code) + '</div></div>' +
+    return (isSolo() ? '<div class="hero"><h1>Sin internet</h1><p>Partida en este teléfono, contra bots.</p></div>' : '<div class="hero"><p class="note" style="margin:0">Código de la sala</p><div class="room-code">' + esc(g.code) + '</div></div>' +
       '<div class="card-box"><h3>Invita a tus amigos</h3><div class="bar share">' +
       '<a class="btn wa" href="' + esc(waHref()) + '" target="_blank" rel="noopener">Compartir por WhatsApp</a>' +
       '<button class="btn alt" data-act="copy">' + (ui.copied === 'ok' ? '¡Copiado!' : 'Copiar enlace') + '</button></div>' + manual +
       '<p class="note" style="margin:8px 0 0">' + (P2P ? (SHARE_URL ? 'Tus amigos solo abren el enlace: no necesitan cuenta de nada.' : 'Estás abriendo el archivo desde tu equipo: para invitar con un enlace, primero sube la página a un hosting. Mientras tanto, pasa el código de la sala.') : 'Tus amigos necesitan acceso de colaborador a esta página para poder jugar.') + '</p></div>' +
-      onlineBox() +
+      onlineBox()) +
       '<div class="card-box"><h3>Jugadores (' + ids.length + ')</h3><ul class="plist">' + list + '</ul>' +
       (host ? '<div class="bar"><button class="btn alt" data-act="addbot"' + (ids.length >= 6 ? ' disabled' : '') + '>Agregar bot</button></div>' +
-        '<p class="note" style="margin:8px 0 0">' + (P2P ? 'Tu navegador es el anfitrión: no cierres esta página mientras juegan (si la cierras, al reabrirla la partida continúa).' : 'Los bots juegan desde tu navegador: deja esta página abierta mientras juegan.') + '</p>' : '') + perNote() + '</div>' +
+        '<p class="note" style="margin:8px 0 0">' + (isSolo() ? 'Si cierras la app, al volver a abrirla la partida continúa donde la dejaste.' : P2P ? 'Tu navegador es el anfitrión: no cierres esta página mientras juegan (si la cierras, al reabrirla la partida continúa).' : 'Los bots juegan desde tu navegador: deja esta página abierta mientras juegan.') + '</p>' : '') + perNote() + '</div>' +
       teamBox() +
       scoreBox() +
       turnBox() + botsBox() +
@@ -4873,7 +4924,7 @@ const Sfx = (function () {
   function repSave() {
     if (!H.rec || !H.snaps || H.snaps.length < 3) return;
     const id = H.rec.id, op = g.opts || {}, d = { v: 1, o: { evo: !!op.evo, hall: !!op.hall, duel: !!op.duel, yamevoy: !!op.yamevoy, epidemic: !!op.epidemic }, w: g.order.indexOf(g.winner), wt: g.winTeam ? g.winTeam.map(u => g.order.indexOf(u)) : null, tm: g.teams ? g.order.map(u => g.teams[u]) : null,
-      pl: g.order.map(u => ({ n: g.players[u].name, av: g.players[u].av || '', me: u === me ? 1 : 0 })), s: H.snaps };
+      pl: g.order.map(u => ({ n: g.players[u].name, av: g.players[u].av || '', me: u === me ? 1 : 0 })), lv: g.order.some(isBot) ? (op.botLvl || 'normal') : '', s: H.snaps };
     const ix = rIdx().filter(x => x !== id); ix.unshift(id);
     while (ix.length > RMAX) store.del('virus.rep.' + ix.pop());
     store.set('virus.rep.' + id, JSON.stringify(d)); store.set('virus.replays', JSON.stringify(ix));
@@ -4909,7 +4960,7 @@ const Sfx = (function () {
         const gs = []; for (let j = k; j < Math.min(R.n, k + 12); j++) gs.push(repState(mine, j));
         const r = (await thAsk({ cmd: 'odds', gs, sims: 60 }, 15000)) || gs.map(x => BotAI.chance(x));
         if (R !== mine) return;
-        r.forEach((o, i) => P.push(gs[i].order.map(u => Math.round(o[u] * 100)))); mine.prog = P.length / mine.n; repDraw();
+        r.forEach((o, i) => P.push(gs[i].order.map(u => (gs[i].status === 'ended' ? Math.round(o[u] * 100) : Math.max(1, Math.min(99, Math.round(o[u] * 100))))))); mine.prog = P.length / mine.n; repDraw();
       }
       d.p = P; store.set('virus.rep.' + id, JSON.stringify(d));
     }
@@ -4941,7 +4992,7 @@ const Sfx = (function () {
       return '<div class="rrow' + (on ? ' on' : '') + '"><div class="rwho"><span class="rav">' + avOf({ av: p.av }) + '</span><span class="rnm"><i style="background:' + RCOL[i] + '"></i>' + esc(p.n.replace(/^Bot /, '')) + (R.d.w === i && R.k === R.n - 1 ? ' 🏆' : '') + (x.curse && x.curse.at === u ? ' 🎃' : '') + '</span><b>' + (P ? P[R.k][i] + '%' : '') + '</b></div>' +
         '<div class="rbod">' + (x.bodies[u].map(sl => '<span class="ro ' + E.st(sl) + '">' + art(sl.o, 'roa') + '<span class="rat">' + sl.m.map(m => art(m, 'rm')).join('') + '</span></span>').join('') || '<small>Sin órganos</small>') + '</div><div class="rhand">' + x.hands[u].map(c => art(c, 'rh')).join('') + '</div></div>';
     }).join('');
-    e.innerHTML = '<div class="rbox"><div class="histhead"><h3>🎬 Repetición</h3><button class="menubtn" data-r="close" aria-label="Cerrar">✕</button></div>' + repGraph() +
+    e.innerHTML = '<div class="rbox"><div class="histhead"><h3>🎬 Repetición' + (R.d.lv ? ' <small class="rlv">Bots: ' + ({ easy: 'Fácil', normal: 'Normal', hard: 'Difícil', expert: 'Experto' }[R.d.lv] || '') + '</small>' : '') + '</h3><button class="menubtn" data-r="close" aria-label="Cerrar">✕</button></div>' + repGraph() +
       '<div class="rbody">' + (R.key && R.key.length ? '<div class="rkeys">' + R.key.map(m => '<button data-r="go" data-k="' + m.k + '"' + (m.k === R.k ? ' class="on"' : '') + '><b>' + m.t + '</b><small>' + esc(m.s) + '</small></button>').join('') + '</div>' : '') +
       '<div class="rplay">' + (act ? '<span class="rcards">' + act.slice(2).map(i => art(R.deck[i], 'rc')).join('') + '</span>' : '') + '<div>' + s.l.map(l => '<p>' + esc(l) + '</p>').join('') + '</div></div>' + rows + '<p class="rnote">A la derecha de cada quien, las cartas que tenía en la mano. El porcentaje es un cálculo aproximado, simulando finales desde ese momento.</p></div>' +
       '<div class="rctl"><button data-r="first" aria-label="Ir al inicio">⏮</button><button data-r="prev" aria-label="Jugada anterior">◀</button><button class="big" data-r="play" aria-label="' + (R.play ? 'Pausar' : 'Reproducir') + '">' + (R.play ? '⏸' : '▶️') + '</button><button data-r="next" aria-label="Jugada siguiente">▶</button><button data-r="last" aria-label="Ir al final">⏭</button><span>' + (R.k + 1) + ' de ' + R.n + '</span></div></div>';
@@ -5333,6 +5384,7 @@ const Sfx = (function () {
     if (act === 'joinroom') { ui.code = t.dataset.c; return join(t.dataset.c, false); }
     if (act === 'vp') { ui.vp = t.dataset.p; return render(); }
     if (act === 'invite') { const to = t.dataset.p; if (g && window.VIRUS_PRES && window.VIRUS_PRES.invite(to, g.code, 'play')) { ui.invd[to] = Date.now(); renderOnline(); setTimeout(renderOnline, 20500); } else { ui.err = 'No se pudo mandar la invitación. Inténtalo otra vez.'; render(); } return; }
+    if (act === 'solo') return soloGame();
     if (act === 'create') return createRoom();
     if (act === 'join') { readInputs(); return join(ui.code, false); }
     if (act === 'leave') return leave();
